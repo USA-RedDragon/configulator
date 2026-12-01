@@ -29,7 +29,7 @@ go get -tool github.com/USA-RedDragon/configulator/v2/cmd/configulator
 
 The first command adds the library. The second records the generator as a tool in your `go.mod`, so `go tool configulator` runs the version that matches the library. Pre-commit hooks and CI that run `go tool configulator` use the same version too.
 
-To pin a release, add `@` and a version to each path, such as <!-- docgen:text text="`@{configulator}`" -->`@v2.6.0`<!-- /docgen:text -->.
+To pin a release, add `@` and a version to each path, such as <!-- docgen:text text="`@{configulator}`" -->`@v2.6.2`<!-- /docgen:text -->.
 
 The module path of the library is <!-- docgen:gomod field=module file=v2/go.mod -->`github.com/USA-RedDragon/configulator/v2`<!-- /docgen:gomod -->. The module at the root of the repository, with no `/v2`, is v1. It uses reflection and gets bug fixes only, so new code should use v2.
 

@@ -1,0 +1,6 @@
+docs: docs
+module: v2
+jobs: 1
+vars:
+  docgen: v0.1.0
+  configulator: v2.6.0

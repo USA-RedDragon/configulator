@@ -180,3 +180,139 @@ main.go:3: running "go": exit status 1
 <!-- /docgen:output -->
 
 See [Package configulator](../reference/go/configulator.md) for `Load` and `LoadWithoutValidation`, and [Errors](../reference/go/errors.md) for each error type.
+
+<!-- docgen:include repo=rust file=docs/guides/validate.md section=Rust level=2 -->
+## Rust
+
+### 1. Implement `Validate`
+
+`Configulator::load()` requires the config type to implement `Validate`. The hook returns `Result<(), Box<dyn Error + Send + Sync>>`. This one rejects a privileged port and a certificate without a key, and returns its own error type:
+
+```rust
+#[derive(Debug)]
+pub struct ValidationFailure {
+    pub field: &'static str,
+    pub reason: &'static str,
+}
+```
+
+```rust
+impl Validate for ValidateApp {
+    fn validate(&self) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
+        if self.http.port < 1024 {
+            return Err(Box::new(ValidationFailure {
+                field: "http.port",
+                reason: "must be 1024 or higher",
+            }));
+        }
+        if self.tls.cert.is_empty() != self.tls.key.is_empty() {
+            return Err(Box::new(ValidationFailure {
+                field: "tls",
+                reason: "cert and key must be set together",
+            }));
+        }
+        Ok(())
+    }
+}
+```
+
+A type with nothing to check implements the trait with `Ok(())`. A missing impl is a compile error at the `load()` call, because of the trait bound.
+
+### 2. Load and handle the error
+
+`load()` runs the hook after the required check. A failure comes back as `ConfigulatorError::ValidationError(Box<dyn Error + Send + Sync>)`. No config is returned with it. The `Display` text is the hook's message prefixed with `validation error: `, and `downcast_ref` on the boxed error gives your own type back:
+
+```rust
+fn run(env: HashMap<String, String>, skip_validation: bool) {
+    let loader = Configulator::<ValidateApp>::new()
+        .with_environment_variables(options())
+        .with_env_vars(env);
+    let loaded = if skip_validation {
+        loader.load_without_validation()
+    } else {
+        loader.load()
+    };
+    match loaded {
+        Ok(cfg) => print!("{}", cfg.print_config()),
+        Err(ConfigulatorError::ValidationError(inner)) => {
+            if let Some(failure) = inner.downcast_ref::<ValidationFailure>() {
+                println!("field {} failed validation", failure.field);
+            }
+            println!("error: {}", ConfigulatorError::ValidationError(inner));
+        }
+        Err(e) => println!("error: {e}"),
+    }
+}
+```
+
+With the token set and no other setting, the defaults pass:
+
+```text
+token = (redacted)
+http.host = localhost
+http.port = 8080
+tls.cert = 
+tls.key = 
+```
+
+`MYAPP_HTTP_PORT=80` breaks the first rule:
+
+```text
+field http.port failed validation
+error: validation error: http.port: must be 1024 or higher
+```
+
+`MYAPP_TLS_CERT` without a key breaks the second:
+
+```text
+field tls failed validation
+error: validation error: tls: cert and key must be set together
+```
+
+### 3. Skip validation
+
+`load_without_validation()` runs every layer and every other check, and skips the hook. Here the same bad port loads:
+
+```text
+token = (redacted)
+http.host = localhost
+http.port = 80
+tls.cert = 
+tls.key = 
+```
+
+### Validate and required
+
+The required check runs first, and it runs when validation is skipped. With no token, the load fails with the required error, and `validate` never runs:
+
+```text
+error: token: required but not set by any layer
+```
+
+### Rust pitfalls
+
+**A default that breaks a rule.** The hook sees defaults too. This config has `default = "80"` on a port that the rule rejects, so every load fails, whatever the file, the environment and the flags say about other fields:
+
+```rust
+fn bad_default() {
+    match Configulator::<ValidateBadDefault>::new().load() {
+        Ok(cfg) => print!("{}", cfg.print_config()),
+        Err(e) => println!("error: {e}"),
+    }
+}
+```
+
+```text
+error: validation error: port: must be 1024 or higher
+```
+
+**Expecting a config next to the error.** `load()` returns `Result<C, ConfigulatorError>`. On a validation error there is no `C`. Call `load_without_validation()` when a tool must inspect a config that fails its rules.
+
+**A string error loses its type.** `Err(format!(...).into())` works, and `downcast_ref` to a type you own then finds nothing. Return a named error type when the caller needs to branch on the failure.
+
+### Related
+
+- [Errors](../reference/rust/errors.md) for `ValidationError` and the other variants.
+- [Builder methods](../reference/rust/builder.md) for `load`, `load_without_validation` and `load_with_report`.
+- [Require a setting](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/guides/required-settings.md) for the check that runs before validation.
+<!-- /docgen:include -->

@@ -258,3 +258,174 @@ exit status 1
 - [Package decoders/jsonv2](../reference/go/jsonv2.md) for the decoder functions.
 - [Errors](../reference/go/errors.md) for `DecodeError`, `ParseError` and `UnknownKeyError`.
 - [Package configulator](../reference/go/configulator.md) for `FileOptions`.
+
+<!-- docgen:include repo=rust file=docs/guides/file-formats.md section=Rust level=2 -->
+## Rust
+
+### One loader per format
+
+`serde_loader` turns any serde format into a `FileLoader`. Pass a closure that calls the format crate. The config struct needs no `Deserialize` of its own, because the derive generates the type that serde reads:
+
+```rust
+let yaml = FileOptions::<AppConfig> {
+    explicit: Some("docs-examples/data/app.yaml".into()),
+    ..FileOptions::new(serde_loader(|s| serde_yaml_ng::from_str(s)))
+};
+let toml = FileOptions::<AppConfig> {
+    explicit: Some("docs-examples/data/app.toml".into()),
+    ..FileOptions::new(serde_loader(|s| toml::from_str(s)))
+};
+let json = FileOptions::<AppConfig> {
+    explicit: Some("docs-examples/data/app.json".into()),
+    ..FileOptions::new(serde_loader(|s| serde_json::from_str(s)))
+};
+let commented = FileOptions::<AppConfig> {
+    explicit: Some("docs-examples/data/app-commented.json".into()),
+    ..FileOptions::new(Box::new(CommentedJson))
+};
+```
+
+The `Cargo.toml` of the program lists the crates: `serde_yaml_ng` for YAML, `toml` for TOML and `serde_json` for JSON. The three files hold the same settings:
+
+```yaml
+log-level: warn
+http:
+  host: example.com
+  port: 8443
+```
+
+```toml
+log-level = "warn"
+
+[http]
+host = "example.com"
+port = 8443
+```
+
+```json
+{
+  "log-level": "warn",
+  "http": {
+    "host": "example.com",
+    "port": 8443
+  }
+}
+```
+
+```text
+yaml: warn example.com:8443
+toml: warn example.com:8443
+json: warn example.com:8443
+commented json: warn localhost:8443
+```
+
+### Choose the format by extension
+
+`FileOptions` holds one loader, and it decodes every path. There is no map of extensions. To accept `--config app.toml` and `--config app.yaml`, pick the loader from the path before you build the options. This function matches the extension:
+
+```rust
+pub fn loader_for<C>(path: &std::path::Path) -> Box<dyn FileLoader<C>>
+where
+    C: HasShadow + 'static,
+    C::Shadow: DeserializeOwned,
+{
+    match path.extension().and_then(|e| e.to_str()) {
+        Some("toml") => configulator::serde_loader(|s| toml::from_str(s)),
+        Some("json") => configulator::serde_loader(|s| serde_json::from_str(s)),
+        _ => configulator::serde_loader(|s| serde_yaml_ng::from_str(s)),
+    }
+}
+```
+
+The options use it for the explicit path:
+
+```rust
+let options = FileOptions::<AppConfig> {
+    explicit: Some(path.clone()),
+    ..FileOptions::new(loader_for(&path))
+};
+let result = Configulator::<AppConfig>::new()
+    .with_file(options)
+    .load_without_validation();
+```
+
+This works for a path the program knows when it builds the options, such as one from its own environment variable. `--config` is parsed during the load, after the options exist, so the loader cannot depend on it. To accept any format from `--config`, implement `FileLoader` yourself. It receives only the file contents, so it has to detect the format from the contents.
+
+### Strict types
+
+Scalar types are strict in every format. A quoted number for a port is an error, and the message names the key and the file:
+
+```text
+decoding docs-examples/data/formats-wrong-type.yaml: http.port: invalid type: string "8443", expected an integer at line 2 column 9
+decoding docs-examples/data/formats-wrong-type.json: http.port: invalid type: string "8443", expected an integer at line 3 column 18
+```
+
+TOML adds the source lines to its own message:
+
+```text
+decoding docs-examples/data/formats-wrong-type.toml: http.port: invalid type: string "8443", expected an integer at line 4, column 8
+```
+
+### Unknown keys
+
+An unknown key is an error in every format. The message has the key and the keys the struct has. Add `#[configulator(allow_unknown_fields)]` on the struct to ignore unknown keys. See [Derive attributes](../reference/rust/attributes.md).
+
+```text
+decoding docs-examples/data/formats-unknown-key.yaml: log-levle: unknown field `log-levle`, expected `log-level` or `http`
+decoding docs-examples/data/formats-unknown-key.json: log-levle: unknown field `log-levle`, expected `log-level` or `http` at line 2 column 13
+decoding docs-examples/data/formats-unknown-key.toml: log-levle: unknown field `log-levle`, expected `log-level` or `http` at line 1, column 1
+```
+
+### Key case
+
+Keys match exactly in every format. `Log-Level` does not match `log-level`:
+
+```text
+decoding docs-examples/data/formats-case.yaml: Log-Level: unknown field `Log-Level`, expected `log-level` or `http`
+decoding docs-examples/data/formats-case.json: Log-Level: unknown field `Log-Level`, expected `log-level` or `http` at line 2 column 13
+```
+
+### Duplicate keys
+
+A key that appears twice in one file is a decode error in YAML, JSON and TOML:
+
+```text
+decoding docs-examples/data/formats-duplicate.yaml: duplicate field `log-level`
+decoding docs-examples/data/formats-duplicate.json: duplicate field `log-level` at line 3 column 13
+decoding docs-examples/data/formats-duplicate.toml: duplicate key at line 2, column 1
+```
+
+### JSON with comments
+
+`serde_json` rejects comments. A comment-aware format needs a loader of your own. A `FileLoader` gets the file contents and returns the shadow type, which is `C::Shadow`. This one drops lines that start with `//` and hands the rest to `serde_json`:
+
+```rust
+pub struct CommentedJson;
+```
+
+```json
+// The log level of the app.
+{
+  "log-level": "warn",
+  "http": {
+    // The port to listen on.
+    "port": 8443
+  }
+}
+```
+
+The fourth line of the output above is this file, loaded with `FileOptions::new(Box::new(CommentedJson))`. The error type is `ConfigulatorError::DecodeError`. Leave `path` empty, and the file layer fills in the file name.
+
+### Pitfalls
+
+- **A format the loader does not read.** A TOML file passed to a YAML loader fails with that format's parse error. Decode errors are `DecodeError`, and they name the file.
+- **A wrong type.** `port: "8443"` is an error. Write `port: 8443`.
+- **Key case.** A file that works in one format and fails in another has a key in the wrong case.
+
+### Related
+
+- [Load a config file](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/guides/load-a-config-file.md) for search paths and `--config`.
+- [Builder methods](../reference/rust/builder.md) for `FileOptions`, `serde_loader` and `FileLoader`.
+- [Supported types](../reference/rust/types.md) for how each type is written in a file.
+- [Errors](../reference/rust/errors.md) for `DecodeError`.
+<!-- /docgen:include -->

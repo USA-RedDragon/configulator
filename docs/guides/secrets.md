@@ -175,3 +175,224 @@ exit status 1
 - [Layers and precedence](../concepts/layers.md) for the layers that can set a secret.
 - [Package configulator](../reference/go/configulator.md) for `PrintConfig`.
 - [Require a setting](required-settings.md) for a secret that must be present.
+
+<!-- docgen:include repo=rust file=docs/guides/secrets.md section=Rust level=2 -->
+## Rust
+
+### Mark the fields
+
+Add `secret` to the field attribute. The config has a database password, an API key with a development default, a numeric PIN, and a list of nodes that each hold a token:
+
+```rust
+#[derive(Config, Debug)]
+pub struct SecretsApp {
+    #[configulator(name = "log-level", default = "info", description = "log level")]
+    pub log_level: String,
+
+    #[configulator(name = "db", nested)]
+    pub db: SecretsDb,
+
+    #[configulator(name = "api", nested)]
+    pub api: SecretsApi,
+
+    #[configulator(name = "nodes", nested)]
+    pub nodes: Vec<SecretsNode>,
+}
+```
+
+```rust
+#[derive(Config, Debug)]
+pub struct SecretsDb {
+    #[configulator(
+        name = "host",
+        default = "db.example.com",
+        description = "database host"
+    )]
+    pub host: String,
+
+    #[configulator(name = "password", secret, description = "database password")]
+    pub password: String,
+}
+```
+
+```rust
+#[derive(Config, Debug)]
+pub struct SecretsApi {
+    #[configulator(
+        name = "key",
+        secret,
+        default = "dev-only-key",
+        description = "API key"
+    )]
+    pub key: String,
+
+    #[configulator(name = "pin", secret, description = "four digit PIN")]
+    pub pin: u16,
+}
+```
+
+```rust
+#[derive(Config, Debug)]
+pub struct SecretsNode {
+    #[configulator(name = "name", description = "node name")]
+    pub name: String,
+
+    #[configulator(name = "token", secret, description = "node token")]
+    pub token: String,
+}
+```
+
+The nodes come from a config file. The password and the PIN come from the environment:
+
+```yaml
+nodes:
+  - name: east
+    token: tok_east_1
+  - name: west
+    token: tok_west_2
+```
+
+### Print the config
+
+`print_config()` returns one `path = value` line per leaf. The program loads the config, prints it, and then uses the key in code, which it shows by printing its length:
+
+```rust
+let loaded = Configulator::<SecretsApp>::new()
+    .with_cli_command(clap::Command::new("myapp"))
+    .with_file(FileOptions {
+        explicit: Some("docs-examples/data/secrets-nodes.yaml".into()),
+        ..FileOptions::new(serde_loader(|s| serde_yaml_ng::from_str(s)))
+    })
+    .with_environment_variables(EnvironmentVariableOptions {
+        prefix: "MYAPP_".into(),
+        separator: "_".into(),
+    })
+    .with_cli_flags(CLIFlagOptions {
+        separator: ".".into(),
+    })
+    .with_env_vars(env)
+    .with_cli_args(args)
+    .load_without_validation();
+match loaded {
+    Ok(cfg) => {
+        print!("{}", cfg.print_config());
+        println!("key length: {}", cfg.api.key.len());
+    }
+    Err(ConfigulatorError::CLIError(e)) => print!("{e}"),
+    Err(e) => println!("{e}"),
+}
+```
+
+```text
+log-level = info
+db.host = db.example.com
+db.password = (redacted)
+api.key = (redacted)
+api.pin = (redacted)
+nodes = (redacted)
+key length: 12
+```
+
+Every secret prints as `(redacted)`, whatever layer set it. A `Vec` or a map of structs prints as one `(redacted)` line when any field in its elements is a secret, so `nodes` shows no names. The default of `api.key` is in use, and `key length` shows that the field holds the real value.
+
+### Flag help leaves out the default
+
+`--api.key` has a default, and the help does not print it. The non-secret flags print theirs:
+
+```text
+Usage: myapp [OPTIONS]
+
+Options:
+  -c, --config <config>            config file
+      --log-level <log-level>      log level [default: info]
+      --db.host <db.host>          database host [default: db.example.com]
+      --db.password <db.password>  database password
+      --api.key <api.key>          API key
+      --api.pin <api.pin>          four digit PIN
+  -h, --help                       Print help
+```
+
+### Generated documentation
+
+`configulator --markdown` marks the field as secret and leaves the default column empty, although `api.key` has one. A collection of structs has no env var or flag, so its env and flag cells hold a dash:
+
+| Key             | Type            | Default          | Environment         | Flag            | Description                |
+|-----------------|-----------------|------------------|---------------------|-----------------|----------------------------|
+| `log-level`     | string          | `info`           | `MYAPP_LOG_LEVEL`   | `--log-level`   | log level                  |
+| `db.host`       | string          | `db.example.com` | `MYAPP_DB_HOST`     | `--db.host`     | database host              |
+| `db.password`   | string          |                  | `MYAPP_DB_PASSWORD` | `--db.password` | database password (secret) |
+| `api.key`       | string          |                  | `MYAPP_API_KEY`     | `--api.key`     | API key (secret)           |
+| `api.pin`       | integer         |                  | `MYAPP_API_PIN`     | `--api.pin`     | four digit PIN (secret)    |
+| `nodes`         | list of objects |                  | —                   | —               |                            |
+| `nodes[].name`  | string          |                  | —                   | —               | node name                  |
+| `nodes[].token` | string          |                  | —                   | —               | node token (secret)        |
+
+`configulator --sample` comments out each secret and writes `(secret)` in place of the value:
+
+```text
+# Sample configuration
+# log level
+log-level: "info"
+db:
+  # database host
+  host: "db.example.com"
+  # database password
+  # password: "(secret)"
+api:
+  # API key
+  # key: "(secret)"
+  # four digit PIN
+  # pin: "(secret)"
+# nodes:
+#   - name: ""
+#     token: "(secret)"
+```
+
+The JSON and TOML samples leave secret fields out instead of commenting them. `api` is an empty object because both of its fields are secrets:
+
+```text
+{
+  "log-level": "info",
+  "db": {
+    "host": "db.example.com"
+  },
+  "api": {},
+  "nodes": []
+}
+```
+
+```text
+log-level = "info"
+nodes = []
+
+[db]
+host = "db.example.com"
+
+[api]
+```
+
+### Rust pitfalls
+
+**An error about a secret value.** `MYAPP_API_PIN=12x4` fails to parse. The message names the field and the variable, and the value is `(redacted)`:
+
+```text
+api.pin: cannot parse "(redacted)" from MYAPP_API_PIN: invalid value
+```
+
+A flag gives the same error with the flag as the source:
+
+```text
+api.pin: cannot parse "(redacted)" from --api.pin: invalid value
+```
+
+In Rust the parser's own reason is also hidden. A secret always reports `invalid value`, so the message cannot say that the text was not a number. Check the source named in the message.
+
+**Formatting the field yourself.** Code that formats `cfg.db.password`, or prints the whole struct with `{:?}`, shows the real value. `secret` changes only what the library displays. A `Debug` derive on the config struct prints every field, secrets included, so log `print_config()` and not `{:?}`.
+
+### Related
+
+- [Attributes](../reference/rust/attributes.md) for `secret`, `default` and `description`.
+- [Errors](../reference/rust/errors.md) for `ParseError` and its `value` field.
+- [Command line](../reference/rust/command-line.md) for the `configulator` command.
+- [Require a setting](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/guides/required-settings.md) for a secret that must be present.
+<!-- /docgen:include -->

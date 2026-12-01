@@ -217,3 +217,241 @@ exit status 1
 - [Markdown table](../reference/go/markdown-table.md) for the generated variable table.
 - [Layers and precedence](../concepts/layers.md) for what replaces what.
 - [Load a config file](load-a-config-file.md) for the layer below this one.
+
+<!-- docgen:include repo=rust file=docs/guides/environment-variables.md section=Rust level=2 -->
+## Rust
+
+### Declare the config
+
+The config has a nested struct, a list, a bool, a nested struct with an `env` rename, and a field with `env = "-"`:
+
+```rust
+#[derive(Config, Debug)]
+pub struct EnvApp {
+    #[configulator(
+        name = "log-level",
+        default = "info",
+        description = "log level: debug, info, warn or error"
+    )]
+    pub log_level: String,
+
+    #[configulator(name = "debug", description = "print debug output")]
+    pub debug: bool,
+
+    #[configulator(name = "tags", description = "labels added to every record")]
+    pub tags: Vec<String>,
+
+    #[configulator(name = "http", nested)]
+    pub http: EnvHttp,
+
+    #[configulator(name = "cache", env = "CACHE_SERVER", nested)]
+    pub cache: EnvCache,
+
+    #[configulator(
+        name = "scratch-dir",
+        env = "-",
+        default = "/var/tmp/myapp",
+        description = "scratch directory, never read from the environment"
+    )]
+    pub scratch_dir: String,
+}
+```
+
+```rust
+#[derive(Config, Debug)]
+pub struct EnvHttp {
+    #[configulator(
+        name = "host",
+        default = "localhost",
+        description = "address to listen on"
+    )]
+    pub host: String,
+
+    #[configulator(
+        name = "listen-port",
+        default = "8080",
+        description = "port to listen on"
+    )]
+    pub port: u16,
+}
+```
+
+```rust
+#[derive(Config, Debug)]
+pub struct EnvCache {
+    #[configulator(
+        name = "addr",
+        default = "cache.example.com:6379",
+        description = "cache address"
+    )]
+    pub addr: String,
+}
+```
+
+### Turn on the environment layer
+
+`with_environment_variables` takes an `EnvironmentVariableOptions` with the prefix and the separator. The prefix is used as written, so it includes its trailing `_`. A real program writes both as constants. The program here reads them from its arguments, so the examples below can change them, and it reads variables from a map with `with_env_vars`, so no output depends on the machine. `with_env_vars` needs the `testing` feature. A real program leaves it out and the load reads the process environment.
+
+```rust
+let result = Configulator::<EnvApp>::new()
+    .with_environment_variables(EnvironmentVariableOptions { prefix, separator })
+    .with_env_vars(vars)
+    .load_without_validation();
+```
+
+With no variables set, every field has its default:
+
+```text
+log-level = info
+debug = false
+tags = []
+http.host = localhost
+http.listen-port = 8080
+cache.addr = cache.example.com:6379
+scratch-dir = /var/tmp/myapp
+```
+
+### Set variables
+
+```text
+log-level = debug
+debug = true
+tags = [web eu blue]
+http.host = localhost
+http.listen-port = 9001
+cache.addr = cache.example.com:6379
+scratch-dir = /var/tmp/myapp
+```
+
+A list is comma separated, and the elements are not trimmed. Use `with_array_separator` to change the separator. It applies to the environment and to list defaults.
+
+### Rename one level with `env`
+
+`env = "CACHE_SERVER"` on the `cache` field replaces `CACHE` in the names of its fields. The flag and the file key keep the name `cache`:
+
+```text
+log-level = info
+debug = false
+tags = []
+http.host = localhost
+http.listen-port = 8080
+cache.addr = cache.example.org:6379
+scratch-dir = /var/tmp/myapp
+```
+
+### Keep a field out with `env = "-"`
+
+`scratch-dir` has `env = "-"`. Setting `MYAPP_SCRATCH_DIR` does nothing:
+
+```text
+log-level = info
+debug = false
+tags = []
+http.host = localhost
+http.listen-port = 8080
+cache.addr = cache.example.com:6379
+scratch-dir = /var/tmp/myapp
+```
+
+### An empty prefix or another separator
+
+An empty prefix gives names such as `LOG_LEVEL`:
+
+```text
+log-level = info
+debug = false
+tags = []
+http.host = localhost
+http.listen-port = 8080
+cache.addr = cache.example.com:6379
+scratch-dir = /var/tmp/myapp
+```
+
+With the separator `__`, the nested name is `MYAPP_HTTP__LISTEN_PORT`, and the single-underscore name no longer matches:
+
+```text
+log-level = info
+debug = false
+tags = []
+http.host = localhost
+http.listen-port = 9001
+cache.addr = cache.example.com:6379
+scratch-dir = /var/tmp/myapp
+```
+
+An empty separator means `_`. Set it anyway, so a later change of the default cannot rename your variables.
+
+### Values
+
+An empty variable is a value. For a string it is the empty string, for a list it is the empty list, and for a number it is a parse error:
+
+```text
+log-level = 
+debug = false
+tags = []
+http.host = localhost
+http.listen-port = 8080
+cache.addr = cache.example.com:6379
+scratch-dir = /var/tmp/myapp
+```
+
+A bool reads `1`, `t`, `T`, `TRUE`, `true`, `True`, `0`, `f`, `F`, `FALSE`, `false` and `False`. Anything else is a parse error. `T` is true:
+
+```text
+log-level = info
+debug = true
+tags = []
+http.host = localhost
+http.listen-port = 8080
+cache.addr = cache.example.com:6379
+scratch-dir = /var/tmp/myapp
+```
+
+Maps and lists of structs get no variables. Set them in a file. An `env = "NAME"` on one is a compile error. See [Derive attributes](../reference/rust/attributes.md).
+
+### Tests
+
+Tests give variables to the load with `with_env_vars`, so the process environment stays untouched. It needs the `testing` feature of `configulator-rs` as a dev dependency. See [Builder methods](../reference/rust/builder.md).
+
+### Pitfalls
+
+**A lowercase prefix.** The load returns `BadEnvOptions`. Names are built in upper case, so a lowercase prefix can never match:
+
+```text
+error: EnvironmentVariableOptions.Prefix "myapp_": must be uppercase; env names are constructed uppercase and a lowercase prefix can never match
+```
+
+**A separator with a hyphen:**
+
+```text
+error: EnvironmentVariableOptions.Separator "a-b": must not contain "-"; tag-segment folding would desync the constructed name from the lookup name
+```
+
+**A value that does not parse.** The error names the key and the variable:
+
+```text
+error: http.listen-port: cannot parse "abc" from MYAPP_HTTP_LISTEN_PORT: invalid digit found in string
+```
+
+**An empty number:**
+
+```text
+error: http.listen-port: cannot parse "" from MYAPP_HTTP_LISTEN_PORT: cannot parse integer from empty string
+```
+
+**A bad bool:**
+
+```text
+error: debug: cannot parse "yes" from MYAPP_DEBUG: invalid boolean
+```
+
+**A path for the config file.** There is no built-in variable for it. Read your own and pass it as `FileOptions::explicit`, as in [Load a config file](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/guides/load-a-config-file.md).
+
+### Related
+
+- [Derive attributes](../reference/rust/attributes.md) for `env`.
+- [Errors](../reference/rust/errors.md) for `BadEnvOptions` and `ParseError`.
+- [Builder methods](../reference/rust/builder.md) for `EnvironmentVariableOptions`.
+- [Layers and precedence](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/concepts/layers.md) for what replaces what.
+- [Load a config file](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/guides/load-a-config-file.md) for the layer below this one.
+<!-- /docgen:include -->

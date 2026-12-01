@@ -57,3 +57,50 @@ The flags are listed in [The configulator command](../reference/go/command-line.
 ### Next
 
 [Your first config](02-first-config.md) writes a config struct, generates the loader and runs it.
+
+<!-- docgen:include repo=rust file=docs/start/01-install.md section=Rust level=2 -->
+## Rust
+
+### Add the crates
+
+The crate is `configulator-rs` and the import path is `configulator`. Pin an exact version. The pre-commit hooks and the CI workflow read that version from `Cargo.lock` and install the `configulator-cli` that matches it, so a range would let the two drift apart.
+
+```text
+cargo add configulator-rs@=0.5.1 serde_yaml_ng clap
+cargo add --dev configulator-rs@=0.5.1 --features testing
+```
+
+- `serde_yaml_ng` reads YAML config files. Any serde format works through [`serde_loader`](../reference/rust/builder.md), so use `toml` or `serde_json` for those formats.
+- `clap` is the command-line parser. You need it in your own `Cargo.toml` only when you build a `clap::Command` for `with_cli_command`.
+- The `testing` feature adds `with_env_vars` and `with_cli_args`, which let a test load a config without touching the process environment or arguments. Turn it on for tests only.
+
+The minimum supported Rust version is `1.85`.
+
+### Cargo features
+
+| Feature | Default | Enables |
+|---|---|---|
+| `cli` | yes | `dep:clap`, `configulator-derive/cli` |
+| `env` | yes | `configulator-derive/env` |
+| `file` | yes | `dep:serde`, `configulator-derive/file` |
+| `num-complex` |  | `dep:num-complex` |
+| `testing` |  | `cli` |
+
+`file`, `env` and `cli` are on by default. Turn off a layer you do not use with `default-features = false` and list the layers you keep. A method of a layer that is off does not exist, so a program that calls it stops compiling.
+
+### Install the generator
+
+`configulator-cli` installs the `configulator` binary. It reads your source and does not build it. Install the same version as the library:
+
+```text
+cargo install configulator-cli --locked --version =0.5.1
+```
+
+In your own project, use the version that `Cargo.lock` has for `configulator-rs`. The pre-commit hooks do this for you, as [Check docs in CI and pre-commit](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/guides/check-docs-in-ci.md) shows.
+
+### Related pages
+
+- [Your first config](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/start/02-first-config.md)
+- [Generated docs](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/start/03-generated-docs.md)
+- [The configulator command](../reference/rust/command-line.md)
+<!-- /docgen:include -->

@@ -80,7 +80,7 @@ func defaultValue(f *Field, def string, path, sep Code) ([]Code, *Statement) {
 			Var().Id("slot").Add(slotCode(f)),
 			parse,
 			List(Id("v"), Id("_")).Op(":=").Id("slot").Dot("Value").Call(),
-		}, convNamed(f.Type, Id("v"))
+		}, slotConv(f, Id("v"))
 	case KindSliceScalar:
 		parts := Qual(pkgImpl, "SplitList").Call(Lit(def), sep)
 		return parseList(f, parts, path, Lit("default tag"), Lit(def)), Id("lst")

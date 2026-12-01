@@ -110,6 +110,9 @@ func slotHint(slot string) string {
 
 // castStd converts a slot value to the user's (possibly named) type.
 func castStd(f *Field) *Statement {
+	if f.SlotType == slotText {
+		return Id("v")
+	}
 	if named, ok := f.Type.(*types.Named); ok && named.Obj().Name() != "Duration" {
 		if named.Obj().Pkg() != nil && named.Obj().Pkg().Path() != "time" &&
 			named.Obj().Pkg().Path() != "net" && named.Obj().Pkg().Path() != "os" &&

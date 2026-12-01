@@ -324,14 +324,14 @@ func (e *emitter) applyFlag(l leaf, name *Statement) Code {
 		prep = parseList(f, Id("v"), Lit(path), source(), Qual("strings", "Join").Call(Id("v"), Lit(",")))
 		val = Id("lst")
 	case f.Kind == KindStdSlot:
-		prep, val = slotParse(f, path, source(), "v", "sv"), convNamed(f.Type, Id("sv"))
+		prep, val = slotParse(f, path, source(), "v", "sv"), slotConv(f, Id("sv"))
 	case f.Kind == KindSliceScalar && pflagNativeSlice(f.Elem) == "":
 		prep = parseList(f, Id("v"), Lit(path), source(), Qual("strings", "Join").Call(Id("v"), Lit(",")))
 		val = Id("lst")
 	case f.Kind == KindPointer && f.Elem.Kind == KindStdSlot:
 		elem := *f.Elem
 		elem.Secret = f.Secret
-		prep = append(slotParse(&elem, path, source(), "v", "sv"), Id("pv").Op(":=").Add(convNamed(f.Elem.Type, Id("sv"))))
+		prep = append(slotParse(&elem, path, source(), "v", "sv"), Id("pv").Op(":=").Add(slotConv(f.Elem, Id("sv"))))
 		val = Op("&").Id("pv")
 	case f.Kind == KindPointer:
 		prep, val = []Code{Id("pv").Op(":=").Add(convNamed(f.Elem.Type, Id("v")))}, Op("&").Id("pv")

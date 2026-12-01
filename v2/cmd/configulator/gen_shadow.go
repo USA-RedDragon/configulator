@@ -27,6 +27,15 @@ func convNamed(t types.Type, expr *Statement) *Statement {
 	return expr
 }
 
+// slotConv converts the value of f's slot to the type of f. The Value of a
+// text slot already has that type.
+func slotConv(f *Field, expr *Statement) *Statement {
+	if f.Kind == KindStdSlot && f.SlotType == slotText {
+		return expr
+	}
+	return convNamed(f.Type, expr)
+}
+
 // slotCode renders the impl slot type that decodes f.
 func slotCode(f *Field) *Statement {
 	if f.SlotType == slotText {

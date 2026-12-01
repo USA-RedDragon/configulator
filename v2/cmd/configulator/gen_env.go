@@ -67,7 +67,7 @@ func (e *emitter) textValue(f *Field, path string, source func() Code) ([]Code, 
 			Var().Id("slot").Add(slotCode(f)),
 			If(Err().Op(":=").Id("slot").Dot("UnmarshalText").Call(Index().Byte().Parens(Id("v"))), Err().Op("!=").Nil()).Block(parseErr()),
 			List(Id("sv"), Id("_")).Op(":=").Id("slot").Dot("Value").Call(),
-		}, convNamed(f.Type, Id("sv"))
+		}, slotConv(f, Id("sv"))
 	case KindSliceScalar:
 		return parseList(f, Qual(pkgImpl, "SplitList").Call(Id("v"), Id("ec").Dot("ArraySeparator")), Lit(path), source(), Id("v")),
 			Id("lst")

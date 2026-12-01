@@ -134,13 +134,13 @@ func (e *emitter) stdApply(l leaf, name *Statement) []Code {
 		target = &elem
 	}
 	conv := stdConv(target, path)
-	val := convNamed(f.Type, Id("pv"))
+	val := slotConv(f, Id("pv"))
 	if secretText(f) {
 		prep, tv := e.textValue(f, path, func() Code { return Lit("-").Op("+").Id("fn") })
 		conv = append([]Code{Id("v").Op(":=").Id("fs").Dot("Lookup").Call(Id("fn")).Dot("Value").Dot("String").Call()}, prep...)
 		val = tv
 	} else if f.Kind == KindPointer {
-		conv = append(conv, Id("pp").Op(":=").Add(convNamed(f.Elem.Type, Id("pv"))))
+		conv = append(conv, Id("pp").Op(":=").Add(slotConv(f.Elem, Id("pv"))))
 		val = Op("&").Id("pp")
 	}
 	conv = append(conv, e.chainAssign(l, Id("sep"), func(t *Statement) []Code { return []Code{t.Op("=").Add(val)} })...)
@@ -181,7 +181,7 @@ func stdConv(target *Field, path string) []Code {
 	case KindStdSlot:
 		conv := append([]Code{Id("raw").Op(":=").Add(get(String()))},
 			slotParse(target, path, Lit("-").Op("+").Id("fn"), "raw", "sv")...)
-		return append(conv, Id("pv").Op(":=").Add(convNamed(target.Type, Id("sv"))))
+		return append(conv, Id("pv").Op(":=").Add(slotConv(target, Id("sv"))))
 	case KindInt:
 		raw := get(Int64())
 		switch {

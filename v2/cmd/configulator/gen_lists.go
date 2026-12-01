@@ -54,7 +54,7 @@ func fileList(f *Field, sel, target *Statement, path Code) []Code {
 			If(Op("!").Id("ok")).Block(Return(Op("&").Qual(pkgCfg, "OpaqueSpellingError").Values(Dict{
 				Id("Path"): path, Id("Hint"): Lit(hint),
 			}))),
-			Id("lst").Index(Id("li")).Op("=").Add(convNamed(f.Elem.Type, Id("lv"))),
+			Id("lst").Index(Id("li")).Op("=").Add(slotConv(f.Elem, Id("lv"))),
 		}
 	default:
 		conv = []Code{Id("lst").Index(Id("li")).Op("=").Add(fieldGoType(f.Elem.Type)).Call(Id("lx"))}
@@ -131,7 +131,7 @@ func parseElem(elem *Field, in, out string, fail func() Code) []Code {
 			Var().Id("slot").Add(slotCode(elem)),
 			If(Err().Op(":=").Id("slot").Dot("UnmarshalText").Call(Index().Byte().Parens(s)), Err().Op("!=").Nil()).Block(fail()),
 			List(Id("sv"), Id("_")).Op(":=").Id("slot").Dot("Value").Call(),
-			Id(out).Op(":=").Add(convNamed(elem.Type, Id("sv"))),
+			Id(out).Op(":=").Add(slotConv(elem, Id("sv"))),
 		}
 	default:
 		panic("parseElem: unsupported element kind for " + elem.Tag)

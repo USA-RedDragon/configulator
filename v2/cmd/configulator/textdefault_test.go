@@ -94,3 +94,26 @@ func TestTextDefaults(t *testing.T) {
 		})
 	}
 }
+
+func TestTextSlotsNotConverted(t *testing.T) {
+	t.Parallel()
+	src := "package fixture\n\nimport (\n\t\"fmt\"\n\t\"net/netip\"\n)\n\ntype Level int\n\n" +
+		"func (l *Level) UnmarshalText(b []byte) error {\n\tif string(b) != \"debug\" {\n\t\treturn fmt.Errorf(\"unknown level %q\", b)\n\t}\n\t*l = -4\n\treturn nil\n}\n\n" +
+		"type Cfg struct {\n\tLog Level `name:\"level\" opaque:\"true\" default:\"debug\"`\n\tAddr netip.Addr `name:\"addr\" default:\"10.0.0.1\"`\n\tLevels []Level `name:\"levels\" opaque:\"true\"`\n\tOpt *Level `name:\"opt\" opaque:\"true\"`\n}\n\n" +
+		"func (Cfg) Validate() error { return nil }\n"
+	m, err := buildFixtureModel(t, src, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, mode := range []string{flagsNone, flagsPFlag, flagsStd} {
+		out, err := emit(m, mode)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, conv := range []string{"Level(v)", "Level(sv)", "Level(pv)", "netip.Addr(v)", "netip.Addr(sv)", "netip.Addr(pv)"} {
+			if strings.Contains(string(out), "= "+conv) || strings.Contains(string(out), ":= "+conv) {
+				t.Errorf("%s: the value of a text slot is already the field type, but the code converts it: %s", mode, conv)
+			}
+		}
+	}
+}

@@ -5,6 +5,8 @@ on:
   push:
     branches:
       - main
+    tags:
+      - v*
   workflow_dispatch:
 
 permissions:
@@ -15,7 +17,23 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # The site has one tree per release tag. A tag push builds main again, so
+  # the new tag gets its tree and becomes latest.
+  rebuild:
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-26.04
+
+    permissions:
+      actions: write
+
+    steps:
+      - name: Build the docs of main again
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run docs.yaml --repo "$GITHUB_REPOSITORY" --ref main
+
   build:
+    if: "!startsWith(github.ref, 'refs/tags/')"
     runs-on: ubuntu-26.04
 
     steps:

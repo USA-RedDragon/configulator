@@ -42,7 +42,7 @@ The Go module <!-- docgen:gomod field=module file=v2/go.mod -->`github.com/USA-R
 
 <!-- docgen:code file=spec/SPEC_VERSION -->
 ```
-0.4.1
+0.4.2
 ```
 <!-- /docgen:code -->
 

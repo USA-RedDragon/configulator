@@ -161,7 +161,7 @@ api:
 
 <!-- docgen:output exec="cd v2/examples/guides/secrets && env MYAPP_API_PIN=12x4 go run ." exit=1 -->
 ```text
-error: api.pin: cannot parse "(redacted)" from MYAPP_API_PIN: strconv.ParseUint: parsing "(redacted)": invalid syntax
+error: api.pin: cannot parse "(redacted)" from MYAPP_API_PIN: invalid value
 exit status 1
 ```
 <!-- /docgen:output -->

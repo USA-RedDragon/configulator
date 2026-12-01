@@ -3,6 +3,14 @@ local navlib = require("nav")
 local stringify = pandoc.utils.stringify
 local read_file, resolve, relative, dir_of = navlib.read_file, navlib.resolve, navlib.relative, navlib.dir_of
 
+-- rust_api_url is the docs.rs page of the configulator-rs release that
+-- .docgen.yaml pins, so each versioned tree links the Rust API it includes.
+local function rust_api_url()
+  local cfg = read_file(".docgen.yaml") or ""
+  local ref = cfg:match("\n  rust:%s*\n.-\n    ref:%s*v?([%w%.%-]+)")
+  return "https://docs.rs/configulator-rs/" .. (ref or "latest") .. "/configulator/"
+end
+
 local function html(s)
   return (s:gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;"):gsub('"', "&quot;"))
 end
@@ -702,7 +710,7 @@ function Pandoc(doc)
   write_file(outdir .. "/.search/" .. page:gsub("[%%/]", { ["%"] = "%25", ["/"] = "%2F" }) .. ".json", pandoc.json.encode(entry))
 
   local raw = function(s) return pandoc.MetaBlocks({ pandoc.RawBlock("html", s) }) end
-  local links = { '<a href="' .. html(pin(navlib.go_api_url())) .. '">Go API</a>', '<a href="' .. repo .. '">GitHub</a>' }
+  local links = { '<a href="' .. html(pin(navlib.go_api_url())) .. '">Go API</a>', '<a href="' .. html(rust_api_url()) .. '">Rust API</a>', '<a href="' .. repo .. '">GitHub</a>' }
   doc.meta.outdir = nil
   doc.meta.page = nil
   doc.meta.latest = nil

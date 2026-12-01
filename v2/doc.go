@@ -68,6 +68,14 @@
 // Cobra's shell completion works for the pflag flags, and --config
 // completes files with the extensions in FileOptions.Decoders.
 //
+// A bool flag takes a value only after =: --debug sets true and
+// --debug=false sets false. In --debug false, false is the next argument.
+//
+// With cobra subcommands, bind the root command's PersistentFlags(). The
+// config flags and --config then work before or after any subcommand and
+// show under Global Flags in its help, while each subcommand keeps its own
+// flags and arguments. Bound to Flags(), they work on the root command only.
+//
 // # Errors
 //
 // Load returns these error types, which errors.As can match:

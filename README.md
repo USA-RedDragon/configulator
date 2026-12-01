@@ -103,6 +103,9 @@ origin report), [minimal](v2/examples/minimal), [jsonv2](v2/examples/jsonv2)
     such as `netip.Addr` or `net.IP`
 - Shell completion works with cobra: it completes the config flags, and
   `--config` completes files with the extensions you registered decoders for
+- Bool flags take a value only after `=`, as in pflag: `--debug` sets true,
+  `--debug=false` sets false, and in `--debug false` the `false` is the next
+  argument
 - Subcommands work with cobra: bind the root command's `PersistentFlags()`
   and the config flags are accepted before or after any subcommand, while
   the subcommand keeps its own flags and arguments

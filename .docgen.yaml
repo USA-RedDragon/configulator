@@ -2,7 +2,7 @@ docs: docs
 module: v2
 jobs: 1
 vars:
-  docgen: v0.2.1
+  docgen: v0.2.2
   configulator: v2.6.5
 repos:
   rust:

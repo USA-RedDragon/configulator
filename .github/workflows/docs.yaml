@@ -47,13 +47,8 @@ jobs:
         with:
           go-version-file: v2/go.mod
 
-      # Markers with exit= show stderr, where go prints "go: downloading"
-      # on a cold module cache.
-      - name: Download Go modules
-        run: go mod download
-
       - name: Check the generated parts of the docs
-        run: go run github.com/USA-RedDragon/docgen@v0.2.1 check -diff
+        run: go run github.com/USA-RedDragon/docgen@v0.2.2 check -diff
 
       - name: Install pandoc
         run: docs/site/install-pandoc.sh "$RUNNER_TEMP/pandoc" >>"$GITHUB_PATH"

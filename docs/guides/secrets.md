@@ -5,7 +5,7 @@ Mark a field as a secret so its value stays out of the printed config, out of er
 ## What a secret hides
 
 - **The printed config.** The call a program makes to log its settings at start-up prints one `path = value` line per leaf. A secret prints as `(redacted)`, whatever layer set it. A whole list or map of structs that holds a secret anywhere prints as `(redacted)` too.
-- **Error messages.** No error quotes the value of a secret field, whatever layer it came from. A value that fails to parse is reported as `(redacted)`, and the message names the field and the source, such as the variable. The underlying parse error stays in the message, so its own text is the only place the error says why the value was rejected.
+- **Error messages.** No error quotes the value of a secret field, whatever layer it came from. A value that fails to parse is reported as `(redacted)`, and the message names the field and the source, such as the variable, but not the parser's reason, because a parser's message can quote its input.
 - **Flag help.** Help shows the default of each flag except for secret fields.
 - **Generated documentation.** The Markdown table marks the field as secret and leaves the default column empty. The sample config comments out each secret and writes `(secret)` in place of the value.
 

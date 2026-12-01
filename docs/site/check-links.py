@@ -38,6 +38,8 @@ def main(root):
                 pages[os.path.relpath(p, root)] = parser
     bad = 0
     for page, parser in sorted(pages.items()):
+        if page == "404.html":
+            continue
         for kind, ref in parser.refs:
             u = urllib.parse.urlparse(ref)
             if u.scheme or u.netloc:

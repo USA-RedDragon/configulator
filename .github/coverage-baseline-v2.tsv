@@ -10,7 +10,7 @@ v2/cmd/configulator/gen_print.go	55	53
 v2/cmd/configulator/gen_sample_formats.go	125	106
 v2/cmd/configulator/gen_schema.go	247	225
 v2/cmd/configulator/gen_shadow.go	71	63
-v2/cmd/configulator/load.go	26	14
+v2/cmd/configulator/load.go	29	24
 v2/cmd/configulator/main.go	93	11
 v2/cmd/configulator/markdown_file.go	43	39
 v2/cmd/configulator/model.go	355	309

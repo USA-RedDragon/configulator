@@ -22,7 +22,7 @@ This page lists the pages of the docs site in reading order, by section; the sit
   - [Generate docs and a sample config](guides/generate-docs.md)
   - [Check docs in CI and pre-commit](guides/check-docs-in-ci.md)
   - [Test code that loads config](guides/test-config-loading.md)
-  - [Migrate from another config library](guides/migrate.md)
+  - [Migrate from another config loader](guides/migrate.md)
 - Concepts
   - [Layers and precedence](concepts/layers.md)
   - [Names of keys, variables and flags](concepts/naming.md)

@@ -151,7 +151,7 @@ Leaving `--config` out keeps the search path:
 
 Naming a file that does not exist is an error:
 
-<!-- docgen:output exec="cd v2/examples/guides/fileyaml && go run . --config nope.yaml 2>&1 | sed '/^exit status/d'" -->
+<!-- docgen:output exec="scripts/docs-run.sh -x 1 v2/examples/guides/fileyaml go run . --config nope.yaml" -->
 ```text
 error: config file nope.yaml: stat nope.yaml: no such file or directory
 ```
@@ -190,7 +190,7 @@ The `file:` line names `empty.yaml`, and every value is a default.
 
 **A file extension with no decoder.** Only the extensions in `Decoders` load. The decoder is picked from the lower-case extension, and the map keys are matched literally, so `.yml` and `.yaml` are two entries. A `.txt` file is an error even when its content is valid YAML:
 
-<!-- docgen:output exec="cd v2/examples/guides/fileyaml && go run . --config notes.txt 2>&1 | sed '/^exit status/d'" -->
+<!-- docgen:output exec="scripts/docs-run.sh -x 1 v2/examples/guides/fileyaml go run . --config notes.txt" -->
 ```text
 error: no decoder configured for ".txt" (file notes.txt)
 ```

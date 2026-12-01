@@ -18,8 +18,6 @@ A file, an environment variable and a default are all text in the end. One parse
 
 **A bad default.** It is raised when the config loads, not when the code is generated. Run the program once after changing a default.
 
-**A type the generator reads as a plain number or string.** A named number type is read as a number unless the field says to use the text parser. A default that is a word, not a number, is then rejected while the code is generated.
-
 ## Go
 
 ### A type from the standard library
@@ -133,7 +131,7 @@ level = debug
 
 **An invalid value:**
 
-<!-- docgen:output exec="cd v2/examples/guides/customtypes && MYAPP_LEVEL=loud go run . 2>&1 | sed '/^exit status/d'" -->
+<!-- docgen:output exec="scripts/docs-run.sh -x 1 v2/examples/guides/customtypes env MYAPP_LEVEL=loud go run ." -->
 ```text
 error: level: cannot parse "loud" from MYAPP_LEVEL: unknown level "loud", want one of debug, info, warn, error
 ```
@@ -141,7 +139,7 @@ error: level: cannot parse "loud" from MYAPP_LEVEL: unknown level "loud", want o
 
 The same holds for `netip.Addr`:
 
-<!-- docgen:output exec="cd v2/examples/guides/customtypes && MYAPP_LISTEN=nope go run . 2>&1 | sed '/^exit status/d'" -->
+<!-- docgen:output exec="scripts/docs-run.sh -x 1 v2/examples/guides/customtypes env MYAPP_LISTEN=nope go run ." -->
 ```text
 error: listen: cannot parse "nope" from MYAPP_LISTEN: ParseAddr("nope"): unable to parse IP
 ```
@@ -149,7 +147,7 @@ error: listen: cannot parse "nope" from MYAPP_LISTEN: ParseAddr("nope"): unable 
 
 **A bad default.** A copy of this program with `default:"loud"` on `Level` shows the `ParseError` from `Load`:
 
-<!-- docgen:output exec="cd v2/examples/guides/customtypes/testdata/baddefault && go run . 2>&1 | sed '/^exit status/d'" -->
+<!-- docgen:output exec="scripts/docs-run.sh -x 1 v2/examples/guides/customtypes/testdata/baddefault go run ." -->
 ```text
 error: level: cannot parse "loud" from default tag: unknown level "loud", want one of debug, info, warn, error
 ```
@@ -157,7 +155,7 @@ error: level: cannot parse "loud" from default tag: unknown level "loud", want o
 
 **A named scalar with no `opaque` tag.** The generator treats `Level` as an integer and rejects the default `warn` while it writes code:
 
-<!-- docgen:output exec="cd v2/examples/guides/customtypes && go tool configulator -type Config -flags none -dir testdata/missingopaque -output /dev/null 2>&1; true" -->
+<!-- docgen:output exec="scripts/docs-run.sh -x 1 v2/examples/guides/customtypes go tool configulator -type Config -flags none -dir testdata/missingopaque -output /dev/null" -->
 ```text
 configulator: Config.Level: default:"warn": strconv.ParseInt: parsing "warn": invalid syntax
 ```

@@ -209,7 +209,7 @@ file: path="config.yaml" how=search searched=[config.yaml]
 
 The last line of the output above shows a search match. With `-c`:
 
-<!-- docgen:output exec="cd v2/examples/guides/report && go run . -c config.yaml | tail -n 1" -->
+<!-- docgen:output exec="scripts/docs-run.sh -t 1 v2/examples/guides/report go run . -c config.yaml" -->
 ```text
 file: path="config.yaml" how=config flag searched=[config.yaml]
 ```

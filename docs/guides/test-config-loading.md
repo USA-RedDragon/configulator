@@ -181,7 +181,7 @@ The full list of types is in [Errors](../reference/go/errors.md).
 
 The verbose output has a timing on every line. Cutting it with `sed` leaves output that is the same on every run:
 
-<!-- docgen:output exec="cd v2/examples/guides/testconfig && go test -count=1 -v . | grep -E '^(---|PASS)' | sed 's/ (.*//'" -->
+<!-- docgen:output exec="scripts/docs-run.sh -g '^(---|PASS)' -e 's/ [(].*//' v2/examples/guides/testconfig go test -count=1 -v ." -->
 ```text
 --- PASS: TestDefaults
 --- PASS: TestEnvOverridesFile
@@ -201,7 +201,7 @@ Tests that call `t.Setenv` cannot run with `t.Parallel`, which is the main reaso
 
 A reader error that is not `os.IsNotExist` is a `SearchPathError`:
 
-<!-- docgen:output exec="cd v2/examples/guides/testconfig && go test -count=1 -v -run Reader . | grep -E '^ +main_test' | sed -E 's/^ +main_test.go:[0-9]+: //'" -->
+<!-- docgen:output exec="scripts/docs-run.sh -g '^ +main_test' -e 's/^ +main_test.go:[0-9]+: //' v2/examples/guides/testconfig go test -count=1 -v -run Reader ." -->
 ```text
 config search path config.yaml: permission denied
 ```
@@ -209,7 +209,7 @@ config search path config.yaml: permission denied
 
 `Default()` applies defaults only, so a required field with no default stays empty and reports no error:
 
-<!-- docgen:output exec="cd v2/examples/guides/testconfig && go test -count=1 -v -run DefaultSkips . | grep -E '^ +main_test' | sed -E 's/^ +main_test.go:[0-9]+: //'" -->
+<!-- docgen:output exec="scripts/docs-run.sh -g '^ +main_test' -e 's/^ +main_test.go:[0-9]+: //' v2/examples/guides/testconfig go test -count=1 -v -run DefaultSkips ." -->
 ```text
 Default returned no error and db.url = ""
 ```

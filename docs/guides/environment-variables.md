@@ -133,7 +133,7 @@ scratch-dir = /tmp/myapp
 
 `env:"CACHE_SERVER"` on the `Cache` field replaces `CACHE` in the names of its fields:
 
-<!-- docgen:output exec="cd v2/examples/guides/envvars && MYAPP_CACHE_SERVER_ADDR=cache.example.org:6379 go run . | grep cache" -->
+<!-- docgen:output exec="scripts/docs-run.sh -g cache v2/examples/guides/envvars env MYAPP_CACHE_SERVER_ADDR=cache.example.org:6379 go run ." -->
 ```text
 cache.addr = cache.example.org:6379
 ```
@@ -143,7 +143,7 @@ cache.addr = cache.example.org:6379
 
 `scratch-dir` has `env:"-"`. Setting `MYAPP_SCRATCH_DIR` does nothing:
 
-<!-- docgen:output exec="cd v2/examples/guides/envvars && MYAPP_SCRATCH_DIR=/elsewhere go run . | grep scratch" -->
+<!-- docgen:output exec="scripts/docs-run.sh -g scratch v2/examples/guides/envvars env MYAPP_SCRATCH_DIR=/elsewhere go run ." -->
 ```text
 scratch-dir = /tmp/myapp
 ```
@@ -153,7 +153,7 @@ scratch-dir = /tmp/myapp
 
 The program passes the prefix from `-prefix ""`:
 
-<!-- docgen:output exec="cd v2/examples/guides/envvars && LOG_LEVEL=warn go run . -prefix '' | head -1" -->
+<!-- docgen:output exec="scripts/docs-run.sh -n 1 v2/examples/guides/envvars env LOG_LEVEL=warn go run . -prefix ''" -->
 ```text
 log-level = warn
 ```
@@ -161,7 +161,7 @@ log-level = warn
 
 With the separator `__`, a nested name is `MYAPP_HTTP__LISTEN_PORT`:
 
-<!-- docgen:output exec="cd v2/examples/guides/envvars && MYAPP_HTTP__LISTEN_PORT=9001 MYAPP_HTTP_LISTEN_PORT=7 go run . -separator __ | grep port" -->
+<!-- docgen:output exec="scripts/docs-run.sh -g port v2/examples/guides/envvars env MYAPP_HTTP__LISTEN_PORT=9001 MYAPP_HTTP_LISTEN_PORT=7 go run . -separator __" -->
 ```text
 http.listen-port = 9001
 ```
@@ -175,7 +175,7 @@ http.listen-port = 9001
 
 **A lower-case prefix.** `Load` returns a `BadEnvOptionsError`:
 
-<!-- docgen:output exec="cd v2/examples/guides/envvars && go run . -prefix myapp_ 2>&1 | sed '/^exit status/d'" -->
+<!-- docgen:output exec="scripts/docs-run.sh -x 1 v2/examples/guides/envvars go run . -prefix myapp_" -->
 ```text
 error: EnvironmentVariableOptions.Prefix "myapp_": must be uppercase; env names are constructed uppercase and a lowercase prefix can never match
 ```
@@ -183,7 +183,7 @@ error: EnvironmentVariableOptions.Prefix "myapp_": must be uppercase; env names 
 
 **A separator with a hyphen:**
 
-<!-- docgen:output exec="cd v2/examples/guides/envvars && go run . -separator a-b 2>&1 | sed '/^exit status/d'" -->
+<!-- docgen:output exec="scripts/docs-run.sh -x 1 v2/examples/guides/envvars go run . -separator a-b" -->
 ```text
 error: EnvironmentVariableOptions.Separator "a-b": must not contain "-"; tag-segment folding would desync the constructed name from the lookup name
 ```
@@ -191,7 +191,7 @@ error: EnvironmentVariableOptions.Separator "a-b": must not contain "-"; tag-seg
 
 **A value that does not parse.** The error names the field and the variable:
 
-<!-- docgen:output exec="cd v2/examples/guides/envvars && MYAPP_HTTP_LISTEN_PORT=abc go run . 2>&1 | sed '/^exit status/d'" -->
+<!-- docgen:output exec="scripts/docs-run.sh -x 1 v2/examples/guides/envvars env MYAPP_HTTP_LISTEN_PORT=abc go run ." -->
 ```text
 error: http.listen-port: cannot parse "abc" from MYAPP_HTTP_LISTEN_PORT: strconv.ParseUint: parsing "abc": invalid syntax
 ```
@@ -199,7 +199,7 @@ error: http.listen-port: cannot parse "abc" from MYAPP_HTTP_LISTEN_PORT: strconv
 
 **An empty number:**
 
-<!-- docgen:output exec="cd v2/examples/guides/envvars && MYAPP_HTTP_LISTEN_PORT= go run . 2>&1 | sed '/^exit status/d'" -->
+<!-- docgen:output exec="scripts/docs-run.sh -x 1 v2/examples/guides/envvars env MYAPP_HTTP_LISTEN_PORT= go run ." -->
 ```text
 error: http.listen-port: cannot parse "" from MYAPP_HTTP_LISTEN_PORT: strconv.ParseUint: parsing "": invalid syntax
 ```

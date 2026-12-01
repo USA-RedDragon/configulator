@@ -107,7 +107,7 @@ To print instead of write, leave out the file flag. This is the sample as JSON:
 
 `-check` changes nothing. It exits 1 when a file is out of date, and 0 when it is current:
 
-<!-- docgen:output exec="cd v2/examples/guides/firstconfig && go tool configulator -type Config -markdown -markdown-file README.md -env-prefix MYAPP_ -check; echo exit status $?" -->
+<!-- docgen:output exec="scripts/docs-run.sh -s v2/examples/guides/firstconfig go tool configulator -type Config -markdown -markdown-file README.md -env-prefix MYAPP_ -check" -->
 ```text
 exit status 0
 ```

@@ -121,7 +121,7 @@ See [Names of keys, variables and flags](concepts/naming.md).
 
 ### A required setting is missing
 
-<!-- docgen:output exec="cd v2/examples/guides/firstconfig && go run . --config /dev/null; true" -->
+<!-- docgen:output exec="scripts/docs-run.sh -x 1 v2/examples/guides/firstconfig go run . --config /dev/null" -->
 ```text
 db.url: required but not set by any layer
 ```
@@ -133,9 +133,9 @@ Set the field in a file, with the environment variable or with the flag. The mes
 
 The config file flag takes `-c`, and `-h` belongs to help, so a `short` tag cannot use either:
 
-<!-- docgen:output exec="cd v2/examples/guides/problems && go tool configulator -dir ./bad/shortc -type Config; true" -->
+<!-- docgen:output exec="scripts/docs-run.sh -x 1 v2/examples/guides/problems go tool configulator -dir ./bad/shortc -type Config" -->
 ```text
-
+configulator: count: short:"c" is the config file flag's shorthand (-c, --config); pick another letter, or set FileOptions.Shorthand and pass the same letter with -config-shorthand
 ```
 <!-- /docgen:output -->
 
@@ -143,9 +143,9 @@ Pick another letter. If your program sets `FileOptions.Shorthand` or `FileOption
 
 ### The generator rejects an empty default
 
-<!-- docgen:output exec="cd v2/examples/guides/problems && go tool configulator -dir ./bad/emptydefault -type Config; true" -->
+<!-- docgen:output exec="scripts/docs-run.sh -x 1 v2/examples/guides/problems go tool configulator -dir ./bad/emptydefault -type Config" -->
 ```text
-
+configulator: Config.Name: empty default:"" tag; remove it
 ```
 <!-- /docgen:output -->
 
@@ -153,9 +153,9 @@ Remove the tag. A field with no default starts at the zero value of its type.
 
 ### The generator wants a Validate method
 
-<!-- docgen:output exec="cd v2/examples/guides/problems && go tool configulator -dir ./bad/novalidate -type Config; true" -->
+<!-- docgen:output exec="scripts/docs-run.sh -x 1 v2/examples/guides/problems go tool configulator -dir ./bad/novalidate -type Config" -->
 ```text
-
+configulator: Config: no Validate() error method; add one or pass -no-validate
 ```
 <!-- /docgen:output -->
 

@@ -388,7 +388,7 @@ myapp: flag provided but not defined: -c
 
 **A `short` tag.** With `-flags std` the generator stops and names the field:
 
-<!-- docgen:output exec="cd v2/examples/guides/stdflag/testdata/short && go generate 2>&1; true" -->
+<!-- docgen:output exec="scripts/docs-run.sh -x 1 v2/examples/guides/stdflag/testdata/short go generate" -->
 ```text
 configulator: name: short: tag is not supported with -flags=std (stdlib flag has no shorthands)
 main.go:3: running "go": exit status 1

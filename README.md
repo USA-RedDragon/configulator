@@ -25,7 +25,7 @@ Docs for both: https://usa-reddragon.github.io/configulator/
 | A Go app with cobra subcommands | `flags/pflag`, bound to `PersistentFlags()` | [Use subcommands](docs/guides/subcommands.md) |
 | A Go app with the standard `flag` package | `flags/std`, with `-flags std` | [Use command-line flags](docs/guides/command-line-flags.md) |
 | A Go app with no flags | A file and environment variables, with `-flags none` | [Load a config file](docs/guides/load-a-config-file.md) |
-| A Rust app with clap | The `configulator-rs` crate and its derive | [configulator-rs](https://github.com/USA-RedDragon/configulator-rs) |
+| A Rust app with clap | The `configulator-rs` crate and its derive | [Install the crates](docs/start/01-install.md#rust) |
 | Another config library or hand-rolled loading | The same names and files, loaded by generated code | [Migrate from another config loader](docs/guides/migrate.md) |
 
 The step by step tutorial starts at [Install](docs/start/01-install.md).

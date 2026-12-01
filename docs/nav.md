@@ -40,6 +40,12 @@ This page lists the pages of the docs site in reading order, by section; the sit
   - [Supported types](reference/go/types.md)
   - [Generated Markdown table](reference/go/markdown-table.md)
   - [Error types](reference/go/errors.md)
+- Rust reference
+  - [Derive attributes](reference/rust/attributes.md)
+  - [Builder methods](reference/rust/builder.md)
+  - [Supported types](reference/rust/types.md)
+  - [Errors](reference/rust/errors.md)
+  - [The configulator command](reference/rust/command-line.md)
 - Help and project
   - [Fix problems](troubleshooting.md)
   - [Tooling and checks](project/tooling.md)

@@ -1,6 +1,6 @@
 # Fix problems
 
-A message from configulator names the layer and the field that failed. Find the problem below, then follow the fix. The messages are produced by running real programs, and the exact text for Go is in the Go section at the end of the page.
+A message from configulator names the layer and the field that failed. Find the problem below, then follow the fix. The messages are produced by running real programs, and the exact text for each language is in the Go and Rust sections at the end of the page.
 
 ## Two flags have the same name
 

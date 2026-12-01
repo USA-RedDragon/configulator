@@ -118,7 +118,47 @@ func buildModel(named *types.Named, outPkg *types.Package, noValidate bool) (*Mo
 	if err := checkSiblingCollisions(m.Fields, obj.Name()); err != nil {
 		return nil, err
 	}
+	if err := checkShadowNames(named, m.Fields, obj.Name()); err != nil {
+		return nil, err
+	}
 	return m, nil
+}
+
+// checkShadowNames rejects two different struct types that would share a
+// generated shadow type, such as a.Inner and b.Inner, or Inner and inner.
+func checkShadowNames(root *types.Named, fields []*Field, path string) error {
+	seen := map[string]types.Type{shadowName(root.Obj().Name()): root}
+	var walk func(fs []*Field, path string) error
+	check := func(f *Field, path string) error {
+		named, ok := f.Type.(*types.Named)
+		if !ok {
+			return nil
+		}
+		name := shadowName(named.Obj().Name())
+		if prev, ok := seen[name]; ok && !types.Identical(prev, named) {
+			return fmt.Errorf("%s: %s and %s are both used in this config and would share the generated type %s; rename one of them",
+				path, types.TypeString(named, nil), types.TypeString(prev, nil), name)
+		}
+		seen[name] = named
+		return walk(f.Fields, path)
+	}
+	walk = func(fs []*Field, path string) error {
+		for _, f := range fs {
+			p := path + "." + f.GoName
+			sf := f
+			if f.Kind == KindPointer || f.Kind == KindSliceStruct || f.Kind == KindMapStruct {
+				sf = f.Elem
+			}
+			if sf == nil || sf.Kind != KindStruct {
+				continue
+			}
+			if err := check(sf, p); err != nil {
+				return err
+			}
+		}
+		return nil
+	}
+	return walk(fields, path)
 }
 
 func hasValidate(t types.Type) bool {

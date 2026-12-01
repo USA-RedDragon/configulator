@@ -946,3 +946,58 @@ func TestUsageProblems(t *testing.T) {
 		}
 	}
 }
+
+const fileB = "b/b.go"
+
+func TestSameNameStructsInOneConfig(t *testing.T) {
+	t.Parallel()
+	for _, tc := range []struct {
+		name  string
+		files map[string]string
+		field string
+	}{
+		{"two packages", map[string]string{
+			"a/a.go":    "package a\n\ntype Inner struct {\n\tX int `name:\"x\"`\n}\n",
+			fileB:       "package b\n\ntype Inner struct {\n\tY string `name:\"y\"`\n}\n",
+			fixtureFile: "package fixture\n\nimport (\n\t\"fixture/a\"\n\t\"fixture/b\"\n)\n\ntype Cfg struct {\n\tA a.Inner `name:\"a\"`\n\tB b.Inner `name:\"b\"`\n}\n" + validateStub,
+		}, "b"},
+		{"local and imported", map[string]string{
+			fileB:       "package b\n\ntype Inner struct {\n\tY string `name:\"y\"`\n}\n",
+			fixtureFile: "package fixture\n\nimport \"fixture/b\"\n\ntype Inner struct {\n\tX int `name:\"x\"`\n}\n\ntype Cfg struct {\n\tA Inner `name:\"a\"`\n\tB []b.Inner `name:\"b\"`\n}\n" + validateStub,
+		}, "b"},
+		{"root name", map[string]string{
+			fileB:       "package b\n\ntype Cfg struct {\n\tY string `name:\"y\"`\n}\n",
+			fixtureFile: "package fixture\n\nimport \"fixture/b\"\n\ntype Cfg struct {\n\tB *b.Cfg `name:\"b\"`\n}\n" + validateStub,
+		}, "b"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+			dir := writeModule(t, tc.files)
+			named, outPkg, err := loadPackage(dir, "Cfg", hermeticEnv(t))
+			if err != nil {
+				t.Fatal(err)
+			}
+			_, err = buildModel(named, outPkg, false)
+			if err == nil {
+				t.Fatal("want an error naming both Inner types")
+			}
+			for _, want := range []string{"fixture/b.", "rename one of them"} {
+				if !strings.Contains(err.Error(), want) {
+					t.Errorf("error %q does not contain %q", err, want)
+				}
+			}
+		})
+	}
+}
+
+func TestSameStructTwiceInOneConfig(t *testing.T) {
+	t.Parallel()
+	dir := writeModule(t, map[string]string{fixtureFile: "package fixture\n\ntype Inner struct {\n\tX int `name:\"x\"`\n}\n\ntype Cfg struct {\n\tA Inner `name:\"a\"`\n\tB []Inner `name:\"b\"`\n\tC map[string]Inner `name:\"c\"`\n\tD *Inner `name:\"d\"`\n}\n" + validateStub})
+	named, outPkg, err := loadPackage(dir, "Cfg", hermeticEnv(t))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := buildModel(named, outPkg, false); err != nil {
+		t.Fatalf("one type used four times: %v", err)
+	}
+}

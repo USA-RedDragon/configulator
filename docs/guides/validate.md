@@ -172,7 +172,7 @@ The missing token is a `RequiredError`.
 
 **Forgetting the method.** The generator checks for it:
 
-<!-- docgen:output exec="scripts/docs-run.sh -x 1 v2/examples/guides/validate/testdata/novalidate go generate" -->
+<!-- docgen:output exec="cd v2/examples/guides/validate/testdata/novalidate && go generate" exit=1 -->
 ```text
 configulator: Config: no Validate() error method; add one or pass -no-validate
 main.go:3: running "go": exit status 1

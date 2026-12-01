@@ -117,9 +117,10 @@ See [Names of keys, variables and flags](concepts/naming.md).
 
 ### A required setting is missing
 
-<!-- docgen:output exec="scripts/docs-run.sh -x 1 v2/examples/guides/firstconfig go run . --config /dev/null" -->
+<!-- docgen:output exec="cd v2/examples/guides/firstconfig && go run . --config /dev/null" exit=1 -->
 ```text
 db.url: required but not set by any layer
+exit status 1
 ```
 <!-- /docgen:output -->
 
@@ -129,7 +130,7 @@ Set the field in a file, with the environment variable or with the flag. The mes
 
 The config file flag takes `-c`, and `-h` belongs to help, so a `short` tag cannot use either:
 
-<!-- docgen:output exec="scripts/docs-run.sh -x 1 v2/examples/guides/problems go tool configulator -dir ./bad/shortc -type Config" -->
+<!-- docgen:output exec="cd v2/examples/guides/problems && go tool configulator -dir ./bad/shortc -type Config" exit=1 -->
 ```text
 configulator: count: short:"c" is the config file flag's shorthand (-c, --config); pick another letter, or set FileOptions.Shorthand and pass the same letter with -config-shorthand
 ```
@@ -139,7 +140,7 @@ Pick another letter. If your program sets `FileOptions.Shorthand` or `FileOption
 
 ### The generator rejects an empty default
 
-<!-- docgen:output exec="scripts/docs-run.sh -x 1 v2/examples/guides/problems go tool configulator -dir ./bad/emptydefault -type Config" -->
+<!-- docgen:output exec="cd v2/examples/guides/problems && go tool configulator -dir ./bad/emptydefault -type Config" exit=1 -->
 ```text
 configulator: Config.Name: empty default:"" tag; remove it
 ```
@@ -149,7 +150,7 @@ Remove the tag. A field with no default starts at the zero value of its type.
 
 ### The generator wants a Validate method
 
-<!-- docgen:output exec="scripts/docs-run.sh -x 1 v2/examples/guides/problems go tool configulator -dir ./bad/novalidate -type Config" -->
+<!-- docgen:output exec="cd v2/examples/guides/problems && go tool configulator -dir ./bad/novalidate -type Config" exit=1 -->
 ```text
 configulator: Config: no Validate() error method; add one or pass -no-validate
 ```

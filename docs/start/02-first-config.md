@@ -192,17 +192,19 @@ timeout    default  default tag
 
 `--config` names another file. An explicit file must exist:
 
-<!-- docgen:output exec="scripts/docs-run.sh -x 1 v2/examples/guides/firstconfig go run . --config missing.yaml" -->
+<!-- docgen:output exec="cd v2/examples/guides/firstconfig && go run . --config missing.yaml" exit=1 -->
 ```text
 config file missing.yaml: stat missing.yaml: no such file or directory
+exit status 1
 ```
 <!-- /docgen:output -->
 
 Leaving out the required `db.url` is an error. An empty file, here `/dev/null`, sets nothing, so no layer supplies `db.url`:
 
-<!-- docgen:output exec="scripts/docs-run.sh -x 1 v2/examples/guides/firstconfig go run . --config /dev/null" -->
+<!-- docgen:output exec="cd v2/examples/guides/firstconfig && go run . --config /dev/null" exit=1 -->
 ```text
 db.url: required but not set by any layer
+exit status 1
 ```
 <!-- /docgen:output -->
 

@@ -117,9 +117,10 @@ func run(args []string, getenv configulator.Getenv, out io.Writer) error {
 ```
 <!-- /docgen:code -->
 
-<!-- docgen:output exec="scripts/docs-run.sh -x 1 v2/examples/guides/jsonfile go run . --config extra.json" -->
+<!-- docgen:output exec="cd v2/examples/guides/jsonfile && go run . --config extra.json" exit=1 -->
 ```text
 error: decoding extra.json: http.tls: unknown key
+exit status 1
 ```
 <!-- /docgen:output -->
 
@@ -211,9 +212,10 @@ db.pool = 20
 ```
 <!-- /docgen:output -->
 
-<!-- docgen:output exec="scripts/docs-run.sh -x 1 v2/examples/guides/tomlfile go run . --config extra.toml --strict" -->
+<!-- docgen:output exec="cd v2/examples/guides/tomlfile && go run . --config extra.toml --strict" exit=1 -->
 ```text
 error: decoding extra.toml: strict mode: fields in the document are missing in the target struct
+exit status 1
 ```
 <!-- /docgen:output -->
 
@@ -232,17 +234,19 @@ YAML needs a decoder library as well, and the program registers `.yaml` and `.ym
 
 **A value of the wrong type in JSON.** `badport.json` has `"port": "9090"` in place of a number:
 
-<!-- docgen:output exec="scripts/docs-run.sh -x 1 v2/examples/guides/jsonfile go run . --config badport.json" -->
+<!-- docgen:output exec="cd v2/examples/guides/jsonfile && go run . --config badport.json" exit=1 -->
 ```text
 error: http.port: cannot parse "9090" from badport.json: expected a number, got string
+exit status 1
 ```
 <!-- /docgen:output -->
 
 **A value of the wrong type in TOML.** The error comes from go-toml and names the file, but the type it mentions is a generated copy of the struct, not your type. `badpool.toml` has `pool = "20"`:
 
-<!-- docgen:output exec="scripts/docs-run.sh -x 1 v2/examples/guides/tomlfile go run . --config badpool.toml" -->
+<!-- docgen:output exec="cd v2/examples/guides/tomlfile && go run . --config badpool.toml" exit=1 -->
 ```text
 error: decoding badpool.toml: toml: cannot decode TOML string into struct field main.dBShadow.Pool of type uint16
+exit status 1
 ```
 <!-- /docgen:output -->
 

@@ -315,9 +315,10 @@ metrics = true
 
 The new loader returns a `ParseError` that names the key, the value and the variable:
 
-<!-- docgen:output exec="scripts/docs-run.sh -x 1 v2/examples/guides/migrate-after env MYAPP_HTTP__PORT=abc go run ." -->
+<!-- docgen:output exec="cd v2/examples/guides/migrate-after && env MYAPP_HTTP__PORT=abc go run ." exit=1 -->
 ```text
 http.port: cannot parse "abc" from MYAPP_HTTP__PORT: strconv.ParseUint: parsing "abc": invalid syntax
+exit status 1
 ```
 <!-- /docgen:output -->
 
@@ -333,9 +334,10 @@ metrics = true
 ```
 <!-- /docgen:output -->
 
-<!-- docgen:output exec="scripts/docs-run.sh -x 1 v2/examples/guides/migrate-after go run . -config absent.yaml" -->
+<!-- docgen:output exec="cd v2/examples/guides/migrate-after && go run . -config absent.yaml" exit=1 -->
 ```text
 config file absent.yaml: open absent.yaml: no such file or directory
+exit status 1
 ```
 <!-- /docgen:output -->
 

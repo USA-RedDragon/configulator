@@ -159,9 +159,10 @@ api:
 
 **An error about a secret value.** `MYAPP_API_PIN=12x4` fails to parse. The message names the field and the variable, and the value is `(redacted)`:
 
-<!-- docgen:output exec="scripts/docs-run.sh -x 1 v2/examples/guides/secrets env MYAPP_API_PIN=12x4 go run ." -->
+<!-- docgen:output exec="cd v2/examples/guides/secrets && env MYAPP_API_PIN=12x4 go run ." exit=1 -->
 ```text
 error: api.pin: cannot parse "(redacted)" from MYAPP_API_PIN: strconv.ParseUint: parsing "(redacted)": invalid syntax
+exit status 1
 ```
 <!-- /docgen:output -->
 

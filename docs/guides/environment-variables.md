@@ -175,33 +175,37 @@ http.listen-port = 9001
 
 **A lower-case prefix.** `Load` returns a `BadEnvOptionsError`:
 
-<!-- docgen:output exec="scripts/docs-run.sh -x 1 v2/examples/guides/envvars go run . -prefix myapp_" -->
+<!-- docgen:output exec="cd v2/examples/guides/envvars && go run . -prefix myapp_" exit=1 -->
 ```text
 error: EnvironmentVariableOptions.Prefix "myapp_": must be uppercase; env names are constructed uppercase and a lowercase prefix can never match
+exit status 1
 ```
 <!-- /docgen:output -->
 
 **A separator with a hyphen:**
 
-<!-- docgen:output exec="scripts/docs-run.sh -x 1 v2/examples/guides/envvars go run . -separator a-b" -->
+<!-- docgen:output exec="cd v2/examples/guides/envvars && go run . -separator a-b" exit=1 -->
 ```text
 error: EnvironmentVariableOptions.Separator "a-b": must not contain "-"; tag-segment folding would desync the constructed name from the lookup name
+exit status 1
 ```
 <!-- /docgen:output -->
 
 **A value that does not parse.** The error names the field and the variable:
 
-<!-- docgen:output exec="scripts/docs-run.sh -x 1 v2/examples/guides/envvars env MYAPP_HTTP_LISTEN_PORT=abc go run ." -->
+<!-- docgen:output exec="cd v2/examples/guides/envvars && env MYAPP_HTTP_LISTEN_PORT=abc go run ." exit=1 -->
 ```text
 error: http.listen-port: cannot parse "abc" from MYAPP_HTTP_LISTEN_PORT: strconv.ParseUint: parsing "abc": invalid syntax
+exit status 1
 ```
 <!-- /docgen:output -->
 
 **An empty number:**
 
-<!-- docgen:output exec="scripts/docs-run.sh -x 1 v2/examples/guides/envvars env MYAPP_HTTP_LISTEN_PORT= go run ." -->
+<!-- docgen:output exec="cd v2/examples/guides/envvars && env MYAPP_HTTP_LISTEN_PORT= go run ." exit=1 -->
 ```text
 error: http.listen-port: cannot parse "" from MYAPP_HTTP_LISTEN_PORT: strconv.ParseUint: parsing "": invalid syntax
+exit status 1
 ```
 <!-- /docgen:output -->
 

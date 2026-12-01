@@ -131,31 +131,34 @@ level = debug
 
 **An invalid value:**
 
-<!-- docgen:output exec="scripts/docs-run.sh -x 1 v2/examples/guides/customtypes env MYAPP_LEVEL=loud go run ." -->
+<!-- docgen:output exec="cd v2/examples/guides/customtypes && env MYAPP_LEVEL=loud go run ." exit=1 -->
 ```text
 error: level: cannot parse "loud" from MYAPP_LEVEL: unknown level "loud", want one of debug, info, warn, error
+exit status 1
 ```
 <!-- /docgen:output -->
 
 The same holds for `netip.Addr`:
 
-<!-- docgen:output exec="scripts/docs-run.sh -x 1 v2/examples/guides/customtypes env MYAPP_LISTEN=nope go run ." -->
+<!-- docgen:output exec="cd v2/examples/guides/customtypes && env MYAPP_LISTEN=nope go run ." exit=1 -->
 ```text
 error: listen: cannot parse "nope" from MYAPP_LISTEN: ParseAddr("nope"): unable to parse IP
+exit status 1
 ```
 <!-- /docgen:output -->
 
 **A bad default.** A copy of this program with `default:"loud"` on `Level` shows the `ParseError` from `Load`:
 
-<!-- docgen:output exec="scripts/docs-run.sh -x 1 v2/examples/guides/customtypes/testdata/baddefault go run ." -->
+<!-- docgen:output exec="cd v2/examples/guides/customtypes/testdata/baddefault && go run ." exit=1 -->
 ```text
 error: level: cannot parse "loud" from default tag: unknown level "loud", want one of debug, info, warn, error
+exit status 1
 ```
 <!-- /docgen:output -->
 
 **A named scalar with no `opaque` tag.** The generator treats `Level` as an integer and rejects the default `warn` while it writes code:
 
-<!-- docgen:output exec="scripts/docs-run.sh -x 1 v2/examples/guides/customtypes go tool configulator -type Config -flags none -dir testdata/missingopaque -output /dev/null" -->
+<!-- docgen:output exec="cd v2/examples/guides/customtypes && go tool configulator -type Config -flags none -dir testdata/missingopaque -output /dev/null" exit=1 -->
 ```text
 configulator: Config.Level: default:"warn": strconv.ParseInt: parsing "warn": invalid syntax
 ```

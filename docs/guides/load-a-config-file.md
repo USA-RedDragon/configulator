@@ -143,17 +143,23 @@ file: config.yaml
 
 Leaving `--config` out keeps the search path:
 
-<!-- docgen:output exec="cd v2/examples/guides/fileyaml && go run . --help" -->
+<!-- docgen:output exec="cd v2/examples/guides/fileyaml && go run . --help" exit=0 -->
 ```text
-
+Usage of fileyaml:
+  -c, --config string      config file (default "config.yaml")
+      --http.host string   listen address (default "localhost")
+      --http.port uint16   listen port (default 8080)
+      --log-level string   log level (default "info")
+      --timeout duration   request timeout (default 30s)
 ```
 <!-- /docgen:output -->
 
 Naming a file that does not exist is an error:
 
-<!-- docgen:output exec="scripts/docs-run.sh -x 1 v2/examples/guides/fileyaml go run . --config nope.yaml" -->
+<!-- docgen:output exec="cd v2/examples/guides/fileyaml && go run . --config nope.yaml" exit=1 -->
 ```text
 error: config file nope.yaml: stat nope.yaml: no such file or directory
+exit status 1
 ```
 <!-- /docgen:output -->
 
@@ -190,9 +196,10 @@ The `file:` line names `empty.yaml`, and every value is a default.
 
 **A file extension with no decoder.** A path with no extension is an error that names the path. Only the extensions in `Decoders` load. The decoder is picked from the lower-case extension, and the map keys are matched literally, so `.yml` and `.yaml` are two entries. A `.txt` file is an error even when its content is valid YAML:
 
-<!-- docgen:output exec="scripts/docs-run.sh -x 1 v2/examples/guides/fileyaml go run . --config notes.txt" -->
+<!-- docgen:output exec="cd v2/examples/guides/fileyaml && go run . --config notes.txt" exit=1 -->
 ```text
 error: no decoder configured for ".txt" (file notes.txt)
+exit status 1
 ```
 <!-- /docgen:output -->
 

@@ -4,10 +4,9 @@ package main
 import (
 	"fmt"
 	"io"
+	"net/netip"
 	"os"
 	"strings"
-
-	"net/netip"
 
 	configulator "github.com/USA-RedDragon/configulator/v2"
 	"github.com/goccy/go-yaml"

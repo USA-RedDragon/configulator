@@ -55,7 +55,7 @@ func configApplyDefaults(cfg *Config, _ string, set configulator.SetOrigin) erro
 			}
 		}
 		v, _ := slot.Value()
-		cfg.Level = Level(v)
+		cfg.Level = v
 		set("level", configulator.LayerDefault, "default tag")
 	}
 	return nil
@@ -81,7 +81,7 @@ func (s *configShadow) applyTo(cfg *Config, _ string, set configulator.SetOrigin
 				Path: "listen",
 			}
 		}
-		cfg.Listen = netip.Addr(v)
+		cfg.Listen = v
 		set("listen", configulator.LayerFile, file)
 	}
 	if s.Level != nil {
@@ -92,7 +92,7 @@ func (s *configShadow) applyTo(cfg *Config, _ string, set configulator.SetOrigin
 				Path: "level",
 			}
 		}
-		cfg.Level = Level(v)
+		cfg.Level = v
 		set("level", configulator.LayerFile, file)
 	}
 	return nil
@@ -124,7 +124,7 @@ func configApplyEnv(cfg *Config, ec configulator.EnvContext, set configulator.Se
 			}
 		}
 		sv, _ := slot.Value()
-		cfg.Level = Level(sv)
+		cfg.Level = sv
 		set("level", configulator.LayerEnv, n)
 	}
 	return nil

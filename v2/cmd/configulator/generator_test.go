@@ -1001,3 +1001,32 @@ func TestSameStructTwiceInOneConfig(t *testing.T) {
 		t.Fatalf("one type used four times: %v", err)
 	}
 }
+
+func TestLoadBeforeFirstGenerate(t *testing.T) {
+	t.Parallel()
+	cfg := "package fixture\n\ntype Cfg struct {\n\tName string `name:\"name\"`\n}\n" + validateStub
+	for _, tc := range []struct {
+		name, use string
+		ok        bool
+	}{
+		{"schema", "_ = CfgSchema()", true},
+		{"print config", "var c Cfg\n\t_ = c.PrintConfig()", true},
+		{"print config on pointer", "c := &Cfg{}\n\t_ = c.PrintConfig()", true},
+		{"other missing method", "var c Cfg\n\tc.Missing()", false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+			dir := writeModule(t, map[string]string{
+				fixtureFile: cfg,
+				"use.go":    "package fixture\n\nfunc use() {\n\t" + tc.use + "\n}\n",
+			})
+			_, _, err := loadPackage(dir, "Cfg", hermeticEnv(t))
+			if tc.ok && err != nil {
+				t.Fatalf("want no error before the first generate, got %v", err)
+			}
+			if !tc.ok && err == nil {
+				t.Fatal("want a type error for a method the generator does not write")
+			}
+		})
+	}
+}

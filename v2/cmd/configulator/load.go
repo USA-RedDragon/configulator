@@ -25,8 +25,12 @@ func loadPackage(dir, typeName string, env []string) (*types.Named, *types.Packa
 		return nil, nil, err
 	}
 	// Tolerate errors that generating fixes: stale *_configulator.go
-	// output, and "undefined:" (main.go calling ConfigSchema() before the
-	// first generate).
+	// output, "undefined:" (main.go calling ConfigSchema() before the first
+	// generate) and calls to the PrintConfig method it writes.
+	printConfig := []string{
+		"(type " + typeName + " has no field or method PrintConfig)",
+		"(type *" + typeName + " has no field or method PrintConfig)",
+	}
 	fatal := 0
 	for _, p := range pkgs {
 		for _, e := range p.Errors {
@@ -35,6 +39,9 @@ func loadPackage(dir, typeName string, env []string) (*types.Named, *types.Packa
 				continue
 			}
 			if strings.Contains(e.Msg, "undefined: ") {
+				continue
+			}
+			if strings.HasSuffix(e.Msg, printConfig[0]) || strings.HasSuffix(e.Msg, printConfig[1]) {
 				continue
 			}
 			fmt.Fprintln(os.Stderr, e)

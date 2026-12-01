@@ -33,9 +33,9 @@ A search path that exists but cannot be read, such as a directory, is an error. 
 
 ## Pitfalls
 
-**A file extension the program cannot read.** The program must be set up to read each format a user might pass to `--config`. A file whose extension has no decoder is an error, even when its content is valid. A path with no extension is an error that names the path. See [Use JSON, YAML or TOML files](file-formats.md).
+**A file extension the program cannot read.** Whether the format is chosen by extension depends on the language. Set the program up to read each format a user might pass to `--config`. See [Use JSON, YAML or TOML files](file-formats.md).
 
-**A misspelled key.** Whether a key that matches no field is an error depends on the file decoder. Some decoders ignore it, and the program loads without an error and keeps the default. A decoder that rejects unknown keys turns the misspelling into an error that names the full dotted path of the key.
+**A misspelled key.** Whether an unknown key is an error depends on the language and, in Go, on the decoder. Where it is ignored, the program loads without an error and keeps the default. Where it is rejected, the misspelling is an error that names the full dotted path of the key.
 
 **A directory in the search path.** It is an error, not a soft miss.
 
@@ -188,7 +188,7 @@ The `file:` line names `empty.yaml`, and every value is a default.
 
 ### Go pitfalls
 
-**A file extension with no decoder.** Only the extensions in `Decoders` load. The decoder is picked from the lower-case extension, and the map keys are matched literally, so `.yml` and `.yaml` are two entries. A `.txt` file is an error even when its content is valid YAML:
+**A file extension with no decoder.** A path with no extension is an error that names the path. Only the extensions in `Decoders` load. The decoder is picked from the lower-case extension, and the map keys are matched literally, so `.yml` and `.yaml` are two entries. A `.txt` file is an error even when its content is valid YAML:
 
 <!-- docgen:output exec="scripts/docs-run.sh -x 1 v2/examples/guides/fileyaml go run . --config notes.txt" -->
 ```text

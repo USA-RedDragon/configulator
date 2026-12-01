@@ -8,7 +8,7 @@ configulator has two parts. The library loads the config: it reads the defaults,
 
 Both parts have the same version, and you pin that version in the project, so a build, a pre-commit hook and CI all use the same generator.
 
-JSON config files need no extra library. For YAML and TOML you pick a decoder library and register it for the file extension.
+Each format needs a decoder. How you choose one, and whether JSON is built in, depends on the language.
 
 The steps for your language follow.
 

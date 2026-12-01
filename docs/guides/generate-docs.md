@@ -1,14 +1,14 @@
 # Generate docs and a sample config
 
-The generator reads the config struct and writes documentation from it: a Markdown table of every option for the README, a commented example config file, and a JSON Schema. Because all of them come from the struct tags, they cannot drift from what the program accepts. This guide covers what is generated, how the table is placed in a README, and how to pass the settings that make the output match the program.
+The generator reads the config struct and writes documentation from it: a Markdown table of every option for the README, a commented example config file, and a JSON Schema. Because all of them come from the field declarations, they cannot drift from what the program accepts. This guide covers what is generated, how the table is placed in a README, and how to pass the settings that make the output match the program.
 
 ## What is generated
 
 - **The option table.** One row per key, with its description, default, whether it is required, and the environment variable and flag that set it. Secret values never appear.
-- **The sample config.** A config file with every key, its default and its description as a comment. JSON and TOML samples have no comments. A required secret is commented out and shows a placeholder, so a copy of the sample fails with a required-field error until the value is supplied.
-- **The JSON Schema.** A schema for the config file that editors use for completion and checks. Required fields are listed under `required`, and unknown keys are rejected.
+- **The sample config.** A config file with every key, its default and its description as a comment. JSON and TOML samples have no comments. A secret, and a key with no default, is commented out.
+- **The JSON Schema.** A schema for the config file that editors use for completion and checks. Required fields are listed under `required`, and unknown keys are rejected unless the struct allows unknown keys.
 
-The same model of the struct produces the loading code, so the table, the sample and the schema use the same names, defaults and required fields as the loader.
+The same declarations produce the loading code, so the table, the sample and the schema use the same names, defaults and required fields as the loader.
 
 ## Put markers in the README
 

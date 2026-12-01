@@ -10,7 +10,7 @@ One name on each config field gives it a name in all three outside layers. A nes
 
 ## Keys
 
-The key is the name that the field declares, in kebab case, such as `listen-port`. A field that declares no name falls back to the name of its JSON or YAML serialization. A field with no name at all is skipped, and the generator warns.
+The key is the name that the field declares, in kebab case, such as `listen-port`. A field that declares no name gets a fallback name, which depends on the language.
 
 ## Environment variables
 
@@ -25,7 +25,7 @@ Set the prefix and separator explicitly in new code, so that a later change of a
 
 ## Flags
 
-A flag name joins the levels with `.` by default, as in `--http.port`. A field can replace its part of the name, or opt out of the flags, and the separator is an option of the flag binding. A field can also have a one-letter shorthand, when the flag parser supports shorthands. The shorthand of the config file flag and the help flag are reserved.
+A flag name joins the levels with `.` by default, as in `--http.port`. A field can replace its part of the name, or opt out of the flags, and the separator is an option of the flag binding. A field can also have a one-letter shorthand, when the flag parser supports shorthands. The shorthand of the config file flag and the help flag are reserved, and, when the program has a version, so is the version flag.
 
 ## Seeing the names
 
@@ -33,7 +33,7 @@ The generator prints a table of every key with its environment variable and flag
 
 ## Go
 
-In Go, the key is the `name:"key"` tag, with the `json` and `yaml` tags as the fallback. `env:"NAME"` and `flag:"name"` replace one level, and `-` skips the layer. `short:"p"` is a pflag shorthand. The standard library `flag` package has no shorthands, and `-h` and `-c` are rejected for `short`.
+In Go, the key is the `name:"key"` tag. A field with no `name` tag falls back to the name of its `json` or `yaml` tag, and a field with no name at all is skipped and the generator warns. `env:"NAME"` and `flag:"name"` replace one level, and `-` skips the layer. `short:"p"` is a pflag shorthand. The standard library `flag` package has no shorthands, and `-h` and `-c` are rejected for `short`.
 
 The environment layer takes its prefix and separator from `EnvironmentVariableOptions`:
 

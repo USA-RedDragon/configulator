@@ -4,7 +4,7 @@ Turn every field of the config struct into a command-line flag, so that a flag r
 
 ## How fields become flags
 
-Each field that can be set from a single value gets one flag. The flag name comes from the field's name, and nested fields join their names with the flag separator, which is `.` by default. A field `port` inside `http` becomes `--http.port`. The names follow the same rules as keys and variables, described in [Names of keys, variables and flags](../concepts/naming.md). A field can set its own flag name and a one-letter shorthand, and a secret field keeps its value out of the help text and out of error messages.
+Each field that can be set from a single value gets one flag. The flag name comes from the field's name, and nested fields join their names with the flag separator, which is usually `.`. A field `port` inside `http` becomes `--http.port`. The names follow the same rules as keys and variables, described in [Names of keys, variables and flags](../concepts/naming.md). A field can set its own flag name and a one-letter shorthand, and a secret field keeps its value out of the help text and out of error messages.
 
 The flags are the top layer. The flag parser reads the command line before the file layer runs, because `--config` names the file, but the flag values are merged last, so a flag replaces the same setting from the file, the environment and the defaults. A flag that was not passed on the command line has no effect, even when its default differs from the value in the file. See [Layers and precedence](../concepts/layers.md).
 
@@ -28,7 +28,7 @@ How a list of scalars is written depends on the flag parser, not on configulator
 
 ## Pitfalls
 
-**A value that does not parse.** The flag parser rejects it before the config loads, and the message comes from the parser. A bad value from an environment variable is a parse error from the loader instead, and it names the variable. See [Handle load errors](load-errors.md).
+**A value that does not parse.** Whether the flag parser or the loader rejects it depends on the language; either way the message names the flag. A bad value from an environment variable is a parse error from the loader instead, and it names the variable. See [Handle load errors](load-errors.md).
 
 **Two flags with the same name or shorthand.** If the flag set already has a flag with the name or shorthand of a config flag, or two config fields produce the same flag, the load fails with a flag conflict error and the program does not panic. See [Handle load errors](load-errors.md).
 

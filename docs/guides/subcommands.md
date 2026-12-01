@@ -6,22 +6,17 @@ Give a program with several subcommands one set of config flags that works befor
 
 The config flags belong to the root command and are inherited by every command below it. Whichever side of the subcommand name a config flag is written on, the same flag value receives it, so `myapp --http.port 9000 serve` and `myapp serve --http.port 9000` mean the same thing. The config file flag `--config` and every other config flag work the same way for each subcommand.
 
-In the help text, the flags of a subcommand are shown first, and the config flags inherited from the root command are shown in a separate group of global flags. On the root command itself they are listed with its other flags.
+The help of each subcommand lists the config flags.
 
 A flag that belongs to one subcommand stays with it. A second subcommand that does not declare it rejects it as an unknown flag. The same goes for positional arguments, which each subcommand defines for itself.
 
-There is one config loader for the tree, so one config file, one environment prefix and one `--config` flag serve every subcommand. The flags are the top layer for each subcommand, as described in [Use command-line flags](command-line-flags.md) and [Layers and precedence](../concepts/layers.md). Each subcommand loads the config when it runs, and the loaded config is not shared between subcommands.
-
-## What goes wrong when the flags belong to the root command only
-
-If the config flags are bound so that only the root command owns them, a subcommand does not inherit them. A config flag written after the subcommand name is an unknown flag. A config flag written before the subcommand name also fails, because the command that runs is the subcommand, and the subcommand does not have the flag. Bind the flags once, on the part of the root command that child commands inherit.
+There is one config loader for the tree, so one config file, one environment prefix and one `--config` flag serve every subcommand. The flags are the top layer for each subcommand, as described in [Use command-line flags](command-line-flags.md) and [Layers and precedence](../concepts/layers.md). How the load and the subcommand dispatch fit together depends on the language.
 
 ## Related
 
 - [Use command-line flags](command-line-flags.md) covers a single command, completion and help.
 - [Names of keys, variables and flags](../concepts/naming.md) covers flag names.
 - [Handle load errors](load-errors.md) lists the flag conflict error and the others.
-- [Package flags/pflag](../reference/go/pflag.md) is the reference for `Bind`.
 
 ## Go
 
@@ -242,4 +237,6 @@ myapp: unknown flag: --http.port
 ```
 <!-- /docgen:output -->
 
-Bind to `PersistentFlags()` on the root command, once. One Configulator then serves the whole tree.
+Bind to `PersistentFlags()` on the root command, once. One Configulator then serves the whole tree. Each subcommand calls `Load` when it runs, and the loaded config is not shared between subcommands. If the flags are bound so that only the root command owns them, a subcommand does not inherit them, as the two failures above show.
+
+See [Package flags/pflag](../reference/go/pflag.md) for `Bind`.

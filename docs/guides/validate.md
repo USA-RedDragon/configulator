@@ -17,15 +17,15 @@ A required field and a validation check look at different things.
 
 The required check happens before validation, and it also happens when validation is skipped. A required field set to the empty string counts as set, so the validation check is the place to reject an empty value. A required field that is unset fails the load first, so validation never sees it, and a validation rule is the wrong place to test for it. See [Require a setting](required-settings.md).
 
-## The error is returned as it is
+## The error comes back to the caller
 
-The error that the validation check returns comes back from the load unchanged. The loader does not wrap it in one of its own error types. A custom error type or a sentinel value from your package therefore matches with the usual error matching of the language. The load also returns the config next to the error, so the program can still read the fields that loaded.
+The loader returns the error from the validation check to the caller, and you can recover your own error type from it. Whether the error is wrapped, and whether a config comes back next to it, depends on the language.
 
 ## Skip validation
 
 A tool that prints or repairs a bad config can run every layer and skip the validation check. All other checks still run, including required fields and parse errors.
 
-Skipping the check at run time is a different thing from generating a config type that has no validation check at all. The second one makes sense for a type with nothing to check, and the load then returns without a check.
+A type with nothing to check can have an empty check.
 
 ## Pitfalls
 
@@ -39,7 +39,6 @@ Skipping the check at run time is a different thing from generating a config typ
 - [Handle load errors](load-errors.md) lists the errors that the load returns.
 - [Require a setting](required-settings.md) covers required fields.
 - [Layers and precedence](../concepts/layers.md) describes the order of the layers.
-- [Errors reference](../reference/go/errors.md) describes each error type.
 
 ## Go
 
@@ -180,4 +179,4 @@ main.go:3: running "go": exit status 1
 ```
 <!-- /docgen:output -->
 
-See [Package configulator](../reference/go/configulator.md) for `Load` and `LoadWithoutValidation`.
+See [Package configulator](../reference/go/configulator.md) for `Load` and `LoadWithoutValidation`, and [Errors](../reference/go/errors.md) for each error type.

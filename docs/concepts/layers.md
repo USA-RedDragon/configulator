@@ -2,7 +2,7 @@
 
 A config value comes from one of four layers. When more than one layer sets a field, the layer later in this list wins:
 
-1. Defaults, from `default:` struct tags.
+1. Defaults declared on each field.
 2. The config file.
 3. Environment variables.
 4. Command-line flags.
@@ -16,7 +16,7 @@ The flags are parsed before the file is read, because they can name the file wit
 - A layer sets a field when the field is present in it. A file key counts when it is in the file, an environment variable counts when it exists, and a flag counts when it is on the command line. An explicit zero, such as `port: 0` in a file, stays zero. A value is never treated as unset because it equals a default or a zero.
 - `null` in a config file counts as absent.
 - A field that no layer sets and that has no default keeps the zero value of its type.
-- When `Load` fails, the config that comes back holds the defaults plus every layer that finished. A layer that fails part way adds nothing.
+- What a failed load returns depends on the language. The Go section below gives the Go behavior.
 
 These rules come from the shared [spec](spec.md). For a walk through them with real output, see [Your first config](../start/02-first-config.md).
 
@@ -51,7 +51,7 @@ func main() {
 ```
 <!-- /docgen:code -->
 
-The methods can be called in any order. `Default` returns the defaults alone, which is useful in tests:
+In Go, when `Load` fails, the config that comes back holds the defaults plus every layer that finished, and a layer that fails part way adds nothing. The methods can be called in any order. `Default` returns the defaults alone, which is useful in tests:
 
 <!-- docgen:doc pkg=. name=Configulator.Default -->
 Default returns the configuration with only the defaults layer applied.

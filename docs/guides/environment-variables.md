@@ -21,7 +21,7 @@ The names are built once from the field declarations, so the name in a [generate
 - A bool is read as `1`, `t`, `T`, `TRUE`, `true`, `True`, `0`, `f`, `F`, `FALSE`, `false` or `False`. Anything else is a parse error.
 - A duration is written as `45s`, `1h30m` and so on.
 - A value that does not parse is an error that names the field and the variable. For a secret field the value is shown as `(redacted)`.
-- Maps and lists of structs are skipped by the environment layer, and the generator warns about them. Set them in a file. Opting a collection into the environment by name is an error when the code is generated.
+- Maps and lists of structs are skipped by the environment layer. Set them in a file. Opting a collection into the environment by name is an error when the code is generated.
 - A variable for a field inside an optional struct sets the field, and the struct is created on the first write.
 
 ## Pitfalls

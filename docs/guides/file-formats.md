@@ -1,6 +1,6 @@
 # Use JSON, YAML or TOML files
 
-Load the config from a JSON, YAML or TOML file. The program is set up with a file decoder for each format it accepts, and that decoder decides how strict the file is about unknown keys and about the case of keys.
+Load the config from a JSON, YAML or TOML file. The program is set up with the decoders it accepts. Depending on the language, the decoder or the config type decides how strict the file is about unknown keys and about the case of keys.
 
 ## What every format shares
 
@@ -16,21 +16,21 @@ Whatever the format, the file layer behaves the same way:
 
 ## Unknown keys
 
-A key in the file that matches no field is either an error or ignored, and the file decoder owns that choice. Some decoders reject unknown keys, and some ignore them unless asked. A misspelled key that is ignored has no effect, and the field keeps its value from a lower layer. A decoder that rejects unknown keys reports the misspelling with its full dotted path. Pick the strict behavior when a typo in a config file should stop the program.
+A key in the file that matches no field is either an error or ignored, and the language decides which. In Go the decoder owns the choice, and some decoders reject unknown keys while some ignore them unless asked. In Rust the config type owns it, and an unknown key is an error in every format unless the type allows unknown keys. A misspelled key that is ignored has no effect, and the field keeps its value from a lower layer. A rejected key is reported with its full dotted path. Pick the strict behavior when a typo in a config file should stop the program.
 
 ## Key case
 
-Decoders differ on whether a key must match the case of the field name. Most match exactly. At least one TOML decoder matches without regard to case. A file that works in one format can then fail when it is converted to another, so write keys in the same case the config uses.
+Decoders differ on whether a key must match the case of the field name. Most match exactly. At least one TOML decoder matches without regard to case. In Rust, keys match exactly in every format. A file that works in one format can then fail when it is converted to another, so write keys in the same case the config uses.
 
 ## Duplicate keys
 
-A key that appears twice in one file is handled by the decoder: some reject it, and some keep the last value.
+A key that appears twice in one file is handled by the decoder, so the result depends on the language and the format: some decoders reject it, and some keep the last value. In Rust, a duplicate key for a struct field is a decode error.
 
 ## Pitfalls
 
 **A value of the wrong type.** The error names the dotted path of the field and the file. A string `"9090"` for a port is an error, even though it looks like a number.
 
-**A format the program did not set up.** A file in a format with no decoder is an error. Set the program up for every format a user might pass to `--config`.
+**A format the program does not read.** A file in a format the program does not read fails to load. Set the program up for every format a user might pass to `--config`.
 
 **Key case.** A file that works as TOML can fail as JSON when its keys differ in case from the field names.
 
@@ -223,6 +223,7 @@ YAML needs a decoder library as well, and the program registers `.yaml` and `.ym
 
 ### How decoders are chosen
 
+- In Go, the decoder decides whether unknown keys are rejected: `jsonv2.Strict` rejects them, and go-toml and the YAML decoder in the examples ignore them unless set up otherwise.
 - `Decoders` is a map from a lower-case extension to a function, matched literally, so one program can accept `.json`, `.toml` and `.yaml` at once, and `--config` picks the decoder from the file name.
 - Setting `Decoders` replaces the default. A program that registers only `.toml` no longer reads `.json` files. Add `".json": jsonv2.Strict` to the map to keep it.
 - JSON decoding is strict about types, as `encoding/json/v2` is. json/v2 and goccy/go-yaml match keys exactly, and go-toml matches them without regard to case.

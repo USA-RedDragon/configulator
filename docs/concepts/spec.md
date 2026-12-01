@@ -20,7 +20,7 @@ These behave identically in every implementation:
 - A layer sets a field when the field is present in it. A value equal to a default or to zero is not treated as unset.
 - Nested structs merge field by field. Lists and scalars replace.
 - An explicit config path must exist, and a search path that is missing is skipped.
-- A variable name is the prefix plus the upper-cased tag names joined by the separator, with `-` as `_` in tag-derived parts.
+- A variable name is the prefix plus the upper-cased declared names joined by the separator, with `-` as `_` in tag-derived parts.
 - An origin report maps dotted paths to a layer and a detail.
 
 ## What can differ

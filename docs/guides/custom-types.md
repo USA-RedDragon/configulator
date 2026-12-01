@@ -8,7 +8,7 @@ A file, an environment variable and a default are all text in the end. One parse
 
 - A type is read through its text parser when the field is declared as that type. The generator does not run the parser, so it cannot check a default for such a field.
 - A default on such a type is allowed. It is parsed each time the config loads, so a bad default is found the first time the program runs and not when the code is generated.
-- A default that the parser rejects is a `ParseError` whose source is `default tag` and whose detail names the field. The same holds for the default of an element in a list or map, when the element is built.
+- A default that the parser rejects is a parse error whose source is `default tag` and whose detail names the field. The same holds for the default of an element in a list or map, when the element is built.
 - A value from the file, the environment or a flag that the parser rejects is an error. The message holds the parser's own text, followed by the field and the source of the value. For a secret field the value is shown as `(redacted)`.
 - An empty default is an error when the code is generated. Leave the default out instead.
 

@@ -1,6 +1,6 @@
 # Require a setting
 
-Make loading fail when a field has no value from any layer. A required field with a value from a file, an environment variable, a flag, or a default passes. A field that no layer sets returns a `RequiredError` that names it.
+Make loading fail when a field has no value from any layer. A required field with a value from a file, an environment variable, a flag, or a default passes. A field that no layer sets returns a required-field error that names it.
 
 ## How the check works
 

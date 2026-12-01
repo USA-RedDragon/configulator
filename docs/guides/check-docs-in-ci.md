@@ -9,14 +9,14 @@ The check builds the new content in memory and compares it byte for byte with th
 ## Exit codes
 
 - **0:** every checked file is current.
-- **1:** at least one file is stale. This status is reserved for stale files.
+- **1:** a file is stale, or the generator failed. The message says which.
 - **2:** bad usage, such as asking for a check with no file to check.
 
-A script can tell a stale file from a mistake in the command by the status.
+A script can tell bad usage from the other failures by the status.
 
 ## Pre-commit
 
-A pre-commit hook runs the generator on the files a commit touches. Without the check mode, the hook writes the files, and pre-commit then fails the commit because files changed. Stage the changes and commit again. With the check mode, the hook fails without writing. Pass the same flags to the hook as to the generation step, or the check reports a stale README that the generator would not change.
+A pre-commit hook runs the generator when a commit touches the config source or the docs. Without the check mode, the hook writes the files, and pre-commit then fails the commit because files changed. Stage the changes and commit again. With the check mode, the hook fails without writing. Pass the same flags to the hook as to the generation step, or the check reports a stale README that the generator would not change.
 
 ## CI
 
@@ -24,7 +24,6 @@ The simplest CI check is a step that runs the generator in check mode on the REA
 
 ## Pitfalls
 
-- **The package must build.** The generator reads the program's types, so a package that does not build fails the check with a type error instead of a stale-file message.
 - **Commit the generated files.** The check compares the working tree, so uncommitted output passes locally and fails in CI.
 - **Match the flags.** A check with a different prefix or separator than the generation step reports a stale README that the generator would not change.
 - **Forks cannot push.** The reusable workflow fails a fork's pull request rather than committing to it, so a contributor regenerates and commits the result.
@@ -160,6 +159,10 @@ jobs:
     secrets:
       app-key: ${{ secrets.AUTO_COMMIT_APP_KEY }}
 ```
+
+### Go pitfalls
+
+**The package must build.** The generator reads the program's types, so a package that does not build fails the check with a type error instead of a stale-file message.
 
 ### Related pages
 

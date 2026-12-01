@@ -6,7 +6,7 @@ The generator accepts a fixed set of field types and writes loading code for eac
 
 - A leaf is a field decoded from a single scalar value: a string, a number, a boolean, a duration, an address, a path. Every layer can set a leaf.
 - A composite is a nested struct. It has no value of its own. Its fields are leaves, composites or collections, and their names join with the name of the struct.
-- A collection is a map or a list of structs. A file can set a collection, and the environment layer and the flags cannot. The generator skips a collection for those layers and prints a warning, and an environment or flag name on a collection is an error.
+- A collection is a map or a list of structs. A file can set a collection, and the environment layer and the flags cannot. The environment layer and the flags skip a collection, and an environment or flag name on a collection is an error.
 
 ## Optional fields
 
@@ -18,7 +18,7 @@ A list of scalars loads from a file as a list, and from the environment and from
 
 ## Types that parse text
 
-A type that can parse itself from text can be a leaf, such as an IP address, and so can types of your own. The generator cannot run that parsing code, so it parses such a default when the config loads. A named scalar type that parses from text is read as a plain scalar unless the field is marked opaque. See [Use your own types](../guides/custom-types.md).
+A type that can parse itself from text can be a leaf, such as an IP address, and so can types of your own. The generator cannot run that parsing code, so it parses such a default when the config loads. See [Use your own types](../guides/custom-types.md).
 
 ## Go
 

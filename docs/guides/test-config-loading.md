@@ -1,16 +1,16 @@
 # Test code that loads config
 
-Tests for config loading need no real files and no changes to the process environment. The loader takes its environment lookup and its file reader as inputs, so a test passes in a map and a few strings and checks the result. This guide covers what to inject, what to assert and the mistakes that make a config test depend on the machine it runs on.
+Tests for config loading need no real files and no changes to the process environment. The loader takes its environment and its arguments as inputs, so a test passes in a map and a few strings and checks the result. This guide covers what to inject, what to assert and the mistakes that make a config test depend on the machine it runs on.
 
 ## What to inject
 
-The loader touches the machine in two places: it reads environment variables and it reads config files. Replace both with values the test owns. A map stands in for the environment, and a map from path to content stands in for the file system. A path that is not in the map must look like a missing file to the loader, so the test can also cover the case where no file exists.
+The loader touches the machine in three places: it reads environment variables, the command-line arguments and config files. Inject the environment and the arguments, so that the test owns both. How files are faked depends on the language.
 
-Everything else in the loader is plain code on the generated schema, so a test of the loader is an ordinary unit test. It can run in parallel with other tests and leaves nothing behind. Changing the real process environment from a test is the main thing to avoid, because it makes tests depend on each other and on the machine.
+Everything else in the loader is ordinary code, so a test of the loader is an ordinary unit test. It can run in parallel with other tests and leaves nothing behind. Changing the real process environment from a test is the main thing to avoid, because it makes tests depend on each other and on the machine.
 
 ## Test the defaults
 
-The defaults layer needs no file and no environment. Ask the config struct for its defaults and compare them with what the struct tags declare. This test needs no fakes at all. It checks defaults only, so a required field with no default stays empty and reports no error.
+The defaults layer needs no file and no environment. Ask the config struct for its defaults and compare them with what the fields declare. This test needs no fakes at all. It checks defaults only, so a required field with no default stays empty and reports no error.
 
 ## Test the layers
 
@@ -18,14 +18,13 @@ To check precedence, give the test a file and an environment that both set the s
 
 ## Assert typed errors
 
-A failed load returns a typed error. Match the type, then check its fields, which say which key and which input failed. Do not compare message text, which can change between releases. The error types and their fields are defined in [the specification](../concepts/spec.md).
+A failed load returns a typed error. Match the type, then check its fields, which say which key and which input failed. Do not compare message text, which can change between releases. The error types and their fields are defined per language, in the language reference.
 
 ## Pitfalls
 
-- **A reader error that is not "not found" is an error.** The loader skips a search path only when the reader reports that the file does not exist. Any other error from the reader fails the load, so a fake that returns a made-up error for a missing file breaks the test.
 - **Defaults do not check required fields.** Use a full load when a test needs required fields and validation to run.
 - **Leaving out the environment injection reads the real environment.** A test that omits it passes on a machine with no `MYAPP_` variables and fails on a developer machine that has some. Build the loader in one helper so the injection cannot be left out.
-- **An explicit file is not searched for.** A path named explicitly must be readable, and a reader that reports it missing gives a missing-file error, not a skipped file.
+- **Leaving out the argument injection parses the test runner's own arguments.** Pass the arguments the test wants the loader to see.
 
 ## Go
 
@@ -199,7 +198,7 @@ PASS
 
 Tests that call `t.Setenv` cannot run with `t.Parallel`, which is the main reason to prefer `WithEnviron`.
 
-A reader error that is not `os.IsNotExist` is a `SearchPathError`:
+In Go, a map from path to content stands in for the file system through the file reader, and a path that is not in the map must look like a missing file. The loader skips a search path only when the reader reports that the file does not exist. Any other error from the reader fails the load, so a fake that returns a made-up error for a missing file breaks the test. A reader error that is not `os.IsNotExist` is a `SearchPathError`:
 
 <!-- docgen:output exec="scripts/docs-run.sh -g '^ +main_test' -e 's/^ +main_test.go:[0-9]+: //' v2/examples/guides/testconfig go test -count=1 -v -run Reader ." -->
 ```text
@@ -215,7 +214,7 @@ Default returned no error and db.url = ""
 ```
 <!-- /docgen:output -->
 
-Use `Load` when a test needs required fields and `Validate` to run. A path in `FileOptions.Explicit` that the reader reports as `fs.ErrNotExist` gives a `MissingFileError`.
+Use `Load` when a test needs required fields and `Validate` to run. A path named explicitly must be readable. A path in `FileOptions.Explicit` that the reader reports as `fs.ErrNotExist` gives a `MissingFileError`.
 
 ### Related pages
 
@@ -223,4 +222,4 @@ Use `Load` when a test needs required fields and `Validate` to run. A path in `F
 - [Load a config file](load-a-config-file.md)
 - [Errors](../reference/go/errors.md)
 - [Package configulator](../reference/go/configulator.md)
-- [Migrate from viper or hand-rolled flags](migrate.md)
+- [Migrate from another config loader](migrate.md)

@@ -17,7 +17,7 @@ A higher layer replaces the same setting from a lower one, and the report shows 
 
 ## Path grammar
 
-A path is the tag names joined by `.`. A list element adds `[i]` with its index. A map key is the name itself unless it contains `.` or `[`, and then it is in double quotes. Inside the quotes a backslash and a double quote are escaped with a backslash. Examples:
+A path is the declared names joined by `.`. A list element adds `[i]` with its index. A map key is the name itself unless it contains `.` or `[`, and then it is in double quotes. Inside the quotes a backslash and a double quote are escaped with a backslash. Examples:
 
 - `http.port` is a field of a nested struct.
 - `peers[1].slots` is a field of the second list element.
@@ -28,23 +28,13 @@ Recording is per element. When the file leaves out a field of a list element and
 
 ## The file that was loaded
 
-The report also says which file was read and how its path was chosen:
-
-- The path is the file that was read, or empty if none was.
-- The origin is a search match when a search path matched, the config flag when the operator passed `--config`, an explicit path when the program named one, and none when no file was loaded.
-- The list of searched paths holds the configured search paths.
-
-## Report before load
-
-A report requested before the load is empty, not an error. It lists no paths and has no origin for any path.
+The report also says which file was read. The path is the file that was read, or empty if none was. Go also reports how the path was chosen and which paths were searched, as the Go section shows.
 
 ## Why it works this way
 
 The generated code records an origin each time a layer writes a field. The program never does it itself. The recording happens during the load, so there is no second pass over the struct. A layer that fails part-way records nothing, in line with the rule that a failed layer contributes no values.
 
 ## Pitfalls
-
-**Calling the report before the load.** The result is empty. See above.
 
 **Expecting an entry for every field.** A field with no default and no value from any layer has no entry.
 
@@ -219,6 +209,6 @@ The generated code calls a `SetOrigin` function each time a layer writes a field
 
 ### Go pitfalls
 
-**Calling Report before Load.** `Paths()` returns no paths and `Origin` returns `false` for every path.
+**Calling Report before Load.** A report requested before the load is empty, not an error. `Paths()` returns no paths and `Origin` returns `false` for every path.
 
 See [Package configulator](../reference/go/configulator.md) for `Report`, `Origin`, `Layer` and `FileResult`.

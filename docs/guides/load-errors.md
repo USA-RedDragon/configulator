@@ -4,24 +4,24 @@ The load fails with a typed error, so a program can tell a bad environment varia
 
 ## Kinds of failure
 
-- **Parse error.** A value from the environment, a flag or a default could not be parsed into its field, for example `abc` for a port. The error names the field path, the source (variable, flag or file), the raw input and the cause. For a secret field the input shows as `(redacted)`. Fix the value, or the type of the field.
+- **Parse error.** A value from the environment, a flag or a default could not be parsed into its field, for example `abc` for a port. The error names the field path, the source (variable, flag or default), the raw input and the cause. For a secret field the input shows as `(redacted)`. Fix the value, or the type of the field.
 - **Decode error.** The decoder for the config file failed, for example on malformed syntax or a value of the wrong type. The error names the file. Fix the file.
-- **Unknown key.** The file has a key that no field matches. The error names the dotted path of the key. Fix the spelling, or remove the key. How strict the decoder is about unknown keys depends on the file format, as listed in [Spec](../concepts/spec.md).
-- **Opaque spelling.** A field that reads a text value, such as a duration, was written as a nested table or mapping in the file. The error shows the form that works. Write the value as one string.
+- **Unknown key.** The file has a key that no field matches. The error names the dotted path of the key. Fix the spelling, or remove the key. How strict the loader is about unknown keys depends on the language. In Go it depends on the file format and decoder, as listed in [Spec](../concepts/spec.md). In Rust an unknown key is rejected unless the struct allows unknown keys, and it arrives as a decode error and not as a separate kind.
 - **Missing explicit file.** The file named by `--config` or by the program does not exist or cannot be read. The search paths are not tried instead. Pass a file that exists.
 - **Search path unreadable.** A search path exists but cannot be read, for example because it is a directory. A search path that does not exist is skipped without an error. Remove or fix the path.
 - **No file found.** The program requires a file and no search path matched. The error lists the searched paths. Create a file in one of them, or pass `--config`.
 - **Required missing.** A required field has no value from any layer. The error names the field. Set it in the file, the environment or a flag. See [Require a setting](required-settings.md).
 - **Bad environment options.** The environment options cannot produce a matching variable name: a prefix that is not uppercase, or a separator that contains `-`. The error names the option and the reason. Fix the program's options. See [Read environment variables](environment-variables.md).
 - **Flag conflict.** A flag name or shorthand is taken, either on the flag set already or by another config field. The error names the flag. Rename one of the two. The load returns this error and does not panic.
+- **Command line.** The flag parser rejected the arguments, or they ask for help or the version. In some languages this happens before the load.
 
-An error from the validation check is returned as it is, with no wrapper. See [Validate a config](validate.md).
+The load also returns the error from your own validation check. See [Validate a config](validate.md) for how it is returned.
 
 ## What the load returns
 
 Each error carries the data that a program needs to react, such as the path, the source and the searched locations. The messages name the field and the source, so an operator can find the setting. The text can change between versions, so match on the kind of failure and read its fields instead of reading the message.
 
-When the load fails, it returns the defaults plus every layer that completed, without the layer that failed, next to the error in Go. A layer that fails part-way contributes nothing. See [Layers and precedence](../concepts/layers.md).
+What a failed load returns depends on the language. In Go it returns the defaults plus every layer that completed, without the layer that failed, next to the error. In Rust it returns only the error. A layer that fails part-way contributes nothing. See [Layers and precedence](../concepts/layers.md).
 
 ## Pitfalls
 
@@ -228,7 +228,7 @@ The Go type on the second line is what `Load` returned. When it differs from the
 - `ParseError` has `Path`, `Source`, `Value` and `Err`. `Value` is `(redacted)` for a secret field. A bad value in a JSON file is a `ParseError` inside a `DecodeError`.
 - `DecodeError` has `Path`, the file, and `Err`. For a bad value or an unknown key in the generated JSON code, `Err` is a `ParseError` or an `UnknownKeyError`, and the message is the inner one.
 - `UnknownKeyError` has `Path`, the dotted path of the key. It always arrives wrapped in a `DecodeError`.
-- `OpaqueSpellingError` has `Hint`.
+- `OpaqueSpellingError` has `Hint`. It is returned when a field that reads a text value, such as a duration, is written as a nested table or mapping in the file. The error shows the form that works, and the fix is to write the value as one string.
 - `MissingFileError` has `Path` and `Searched`. It unwraps to the file system error, so `errors.Is(err, fs.ErrNotExist)` works on it.
 - `NoFileFoundError` is returned when `RequireFound` is set. It has `Searched`.
 - `RequiredError` has `Path`.

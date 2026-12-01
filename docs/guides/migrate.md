@@ -1,4 +1,4 @@
-# Migrate from viper or hand-rolled flags
+# Migrate from another config loader
 
 This guide moves an application from a hand-written loader to configulator without changing the names its users already rely on: the environment variables, the flags and the config file keys. Libraries that keep values in a string-keyed store and read them back with calls such as `GetInt("http.port")` follow the same steps, since the fields, names and layers are the same ones.
 
@@ -20,7 +20,7 @@ Environment names are the prefix, then each level of the key uppercased with `-`
 
 Set the prefix and the separator explicitly to the spelling your users already have instead of relying on the defaults. Flags are named like the keys, with `.` between levels, as in `--http.port`, and the flag separator can be changed to give `--http-port` instead.
 
-The config file path keeps working through two inputs: a flag, and a variable that sets the explicit file path. An explicit file must exist, and the search list is ignored while it is set.
+The config file path keeps working through two inputs: a flag, and, if the old loader had one, a variable that the program reads and passes as the explicit path. An explicit file must exist, and the search list is ignored while it is set.
 
 ## Behaviors that change
 

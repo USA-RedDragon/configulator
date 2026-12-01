@@ -8,7 +8,7 @@ A config field and another flag use the same name or shorthand. The loader repor
 
 ## A config file has an unknown key
 
-The file decoder rejects a key that no field has, or ignores it, depending on the format and the decoder. The message names the dotted path of the key. Fix the spelling in the file, or choose a decoder that allows extra keys.
+The program rejects a key that no field has, or ignores it, depending on the language and the decoder. The message names the dotted path of the key. Fix the spelling, or allow unknown keys.
 
 ## The config file is missing
 
@@ -28,15 +28,11 @@ Set the field in a file, with its environment variable or with its flag. The mes
 
 ## The generator rejects a declaration
 
-The generator stops on an empty default, a shorthand that is reserved for the config file flag or for help, a missing validation method, and other declaration mistakes. Each message names the field. If your program renames the config file flag or its shorthand, pass the same value to the generator.
+The generator stops on an empty default, a shorthand that is reserved for the config file flag or for help, and other declaration mistakes. Each message names the field. If your program renames the config file flag shorthand, declare the same shorthand to the generator.
 
 ## The README or sample config is stale
 
 The check mode exits 1 and prints the command that fixes the file. Run that command and commit the result. See [Check docs in CI and pre-commit](guides/check-docs-in-ci.md).
-
-## The generated code is out of date
-
-After you change a struct, or upgrade configulator, run the generator again and commit its output. The generated code and the library must come from the same version.
 
 ## Go
 

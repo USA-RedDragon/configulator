@@ -1,6 +1,6 @@
 # configulator behavioral specification
 
-Version: 0.4.1 (see `SPEC_VERSION`)
+Version: 0.4.2 (see `SPEC_VERSION`)
 
 This document governs two implementations:
 
@@ -109,7 +109,7 @@ independent YAML parsers, not configulator.
 | Bool flag value | arg parser | `--x`, `-x`, `--x=false`, `-x=false`; in `--x false`, `false` is the next argument | same as Go (clap `require_equals`, configulator-rs 0.5.0+) |
 | File-key case sensitivity | decoder | json/v2: sensitive; goccy: sensitive; go-toml: **insensitive** | serde_json: sensitive; serde_yaml_ng: sensitive; toml: sensitive |
 | Unknown-key rejection | decoder | json/v2: available (`RejectUnknownMembers`); goccy: opt-in; go-toml: decoder-level | `deny_unknown_fields`, derive-time, file layer only |
-| Duplicate keys in one file | decoder | json/v2 rejects; goccy last-wins; go-toml errors | serde_json last-wins; yaml/toml per parser |
+| Duplicate keys in one file | decoder | json/v2 rejects; goccy last-wins; go-toml errors | a duplicate struct field is an error (serde derive); in a map field, serde_json keeps the last value and yaml/toml follow their parser |
 | Dual-interface leaf types (e.g. `TextUnmarshaler` + `UnmarshalJSON`) | decoder | dispatch differs per decoder; not silently allowed — generator warns | n/a (leaves use `FromStr`) |
 | Decoder selection | configulator | by lowercased file extension (`Decoders` map) | one `FileLoader` for every path |
 | Negative durations | configulator | allowed (`-1h`) | parse error (`Duration` is unsigned) |

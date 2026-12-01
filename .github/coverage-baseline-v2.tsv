@@ -22,7 +22,7 @@ v2/flags/pflag/bind.go	52	46
 v2/flags/std/bind.go	46	24
 v2/impl/env.go	10	9
 v2/impl/flagvalues.go	21	21
-v2/impl/redact.go	7	4
+v2/impl/redact.go	3	3
 v2/impl/slots.go	78	47
 v2/internal/seam/seam.go	9	9
 v2/report.go	30	23

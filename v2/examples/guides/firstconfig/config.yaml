@@ -1,0 +1,3 @@
+log-level: debug
+db:
+  url: postgres://alice:secret@db.example.com/app

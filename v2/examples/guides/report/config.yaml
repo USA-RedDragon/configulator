@@ -1,0 +1,15 @@
+log-level: debug
+hosts:
+  - example.com
+  - alice.example.com
+http:
+  port: 9090
+peers:
+  - name: bob
+  - name: carol
+    slots: 4
+pools:
+  web:
+    size: 8
+  "eu.west":
+    {}

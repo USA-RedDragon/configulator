@@ -1,0 +1,15 @@
+# Sample configuration
+# log level: debug, info, warn or error
+log-level: "info"
+# request timeout
+timeout: "30s"
+http:
+  # listen address
+  host: "localhost"
+  # listen port
+  port: 8080
+db:
+  # database URL
+  # url: "(secret)"
+# users with admin rights
+admins: ["alice", "bob"]

@@ -1,0 +1,5 @@
+timeout = "45s"
+
+[db]
+url = "postgres://alice@db.example.com/app"
+pool = 20

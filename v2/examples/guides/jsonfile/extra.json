@@ -1,0 +1,7 @@
+{
+  "timeout": "45s",
+  "http": {
+    "port": 9090,
+    "tls": true
+  }
+}

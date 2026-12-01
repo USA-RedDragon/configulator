@@ -1,0 +1,5 @@
+log-level: debug
+http:
+  port: 9090
+db:
+  url: postgres://alice:secret@db.example.com/app

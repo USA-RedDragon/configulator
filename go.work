@@ -9,4 +9,5 @@ use (
 	./v2/examples/jsonv2
 	./v2/examples/toml
 	./v2/examples/stdflag
+	./v2/examples/guides
 )

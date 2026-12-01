@@ -124,7 +124,7 @@ build_pages() {
 	done <"$list"
 	pandoc lua "$DOCS_SITE/index.lua" "$dest"
 	pandoc lua "$DOCS_SITE/llms.lua" "$dest"
-	cp "$DOCS_SITE/favicon.svg" "$dest/favicon.svg"
+	cp "$DOCS_DIR/brand/icon.svg" "$dest/favicon.svg"
 }
 
 # extract writes the tree of tag $1 to $work/$1, with the scripts of the current

@@ -142,7 +142,7 @@ You have a struct, a generated loader, a layered config with a report, and docs 
 <!-- configulator:end -->
 ```
 
-The command reads Rust source and does not build it. Install it first, as [Install](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/start/01-install.md) shows.
+The command reads Rust source and does not build it. Install it first, as [Install](01-install.md) shows.
 
 ### Generate the table and the sample
 
@@ -254,11 +254,11 @@ configulator: docs-examples/gendocs/README.md is out of date; run configulator -
 exit status 1
 ```
 
-**A README without the markers is an error,** and the file is not changed. See [Generate docs and a sample config](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/guides/generate-docs.md).
+**A README without the markers is an error,** and the file is not changed. See [Generate docs and a sample config](../guides/generate-docs.md).
 
 ### Related pages
 
-- [Generate docs and a sample config](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/guides/generate-docs.md)
-- [Check docs in CI and pre-commit](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/guides/check-docs-in-ci.md)
+- [Generate docs and a sample config](../guides/generate-docs.md)
+- [Check docs in CI and pre-commit](../guides/check-docs-in-ci.md)
 - [The configulator command](../reference/rust/command-line.md)
 <!-- /docgen:include -->

@@ -314,5 +314,5 @@ error: validation error: port: must be 1024 or higher
 
 - [Errors](../reference/rust/errors.md) for `ValidationError` and the other variants.
 - [Builder methods](../reference/rust/builder.md) for `load`, `load_without_validation` and `load_with_report`.
-- [Require a setting](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/guides/required-settings.md) for the check that runs before validation.
+- [Require a setting](required-settings.md) for the check that runs before validation.
 <!-- /docgen:include -->

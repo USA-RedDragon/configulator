@@ -448,6 +448,6 @@ flag "verbose": shorthand "v" is already used by flag "version"
 ### Related
 
 - [Errors reference](../reference/rust/errors.md) lists every variant.
-- [Troubleshooting](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/troubleshooting.md) covers common symptoms.
-- [Test code that loads config](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/guides/test-config-loading.md) shows how to assert on these errors.
+- [Troubleshooting](../troubleshooting.md) covers common symptoms.
+- [Test code that loads config](test-config-loading.md) shows how to assert on these errors.
 <!-- /docgen:include -->

@@ -393,12 +393,12 @@ error: config search path docs-examples/data: Is a directory (os error 21)
 error: decoding docs-examples/data/tool.yaml: port: unknown field `port`, expected `log-level` or `http`
 ```
 
-**A file format the loader does not read.** One `FileLoader` decodes every path, whatever the extension. A TOML file passed to a YAML loader fails to decode. See [Use JSON, YAML or TOML files](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/guides/file-formats.md) for choosing the loader from the path.
+**A file format the loader does not read.** One `FileLoader` decodes every path, whatever the extension. A TOML file passed to a YAML loader fails to decode. See [Use JSON, YAML or TOML files](file-formats.md) for choosing the loader from the path.
 
 ### Related
 
 - [Builder methods](../reference/rust/builder.md) for `FileOptions`, `serde_loader` and `Report`.
 - [Errors](../reference/rust/errors.md) for `ExplicitFileError`, `FileNotFound`, `SearchPathUnreadable` and `DecodeError`.
-- [Use JSON, YAML or TOML files](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/guides/file-formats.md) for the other formats.
-- [Names of keys, variables and flags](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/concepts/naming.md) for how a `name` becomes a key.
+- [Use JSON, YAML or TOML files](file-formats.md) for the other formats.
+- [Names of keys, variables and flags](../concepts/naming.md) for how a `name` becomes a key.
 <!-- /docgen:include -->

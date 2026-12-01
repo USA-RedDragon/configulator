@@ -377,5 +377,5 @@ file: Some("docs-examples/data/report-app.yaml")
 
 - [Builder methods](../reference/rust/builder.md) for `load_with_report`, `Origin` and `Layer`.
 - [Errors](../reference/rust/errors.md) for the errors that the load returns.
-- [Validate a config](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/guides/validate.md) checks the merged result.
+- [Validate a config](validate.md) checks the merged result.
 <!-- /docgen:include -->

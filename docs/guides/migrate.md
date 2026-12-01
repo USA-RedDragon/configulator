@@ -838,12 +838,12 @@ Usage: migrate --http-port <http-port>
 For more information, try '--help'.
 ```
 
-**The prefix must be uppercase and include its trailing separator.** `prefix: "MYAPP_".into()` is correct. A lowercase prefix is `BadEnvOptions`; see [Handle load errors](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/guides/load-errors.md).
+**The prefix must be uppercase and include its trailing separator.** `prefix: "MYAPP_".into()` is correct. A lowercase prefix is `BadEnvOptions`; see [Handle load errors](load-errors.md).
 
 ### Related
 
-- [Test code that loads config](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/guides/test-config-loading.md)
-- [Handle load errors](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/guides/load-errors.md)
+- [Test code that loads config](test-config-loading.md)
+- [Handle load errors](load-errors.md)
 - [Derive attributes](../reference/rust/attributes.md) covers `env` and `flag`.
 - [Builder methods](../reference/rust/builder.md)
 - [Errors](../reference/rust/errors.md)

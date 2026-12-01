@@ -29,7 +29,7 @@ go get -tool github.com/USA-RedDragon/configulator/v2/cmd/configulator
 
 The first command adds the library. The second records the generator as a tool in your `go.mod`, so `go tool configulator` runs the version that matches the library. Pre-commit hooks and CI that run `go tool configulator` use the same version too.
 
-To pin a release, add `@` and a version to each path, such as <!-- docgen:text text="`@{configulator}`" -->`@v2.6.2`<!-- /docgen:text -->.
+To pin a release, add `@` and a version to each path, such as <!-- docgen:text text="`@{configulator}`" -->`@v2.6.4`<!-- /docgen:text -->.
 
 The module path of the library is <!-- docgen:gomod field=module file=v2/go.mod -->`github.com/USA-RedDragon/configulator/v2`<!-- /docgen:gomod -->. The module at the root of the repository, with no `/v2`, is v1. It uses reflection and gets bug fixes only, so new code should use v2.
 
@@ -66,8 +66,8 @@ The flags are listed in [The configulator command](../reference/go/command-line.
 The crate is `configulator-rs` and the import path is `configulator`. Pin an exact version. The pre-commit hooks and the CI workflow read that version from `Cargo.lock` and install the `configulator-cli` that matches it, so a range would let the two drift apart.
 
 ```text
-cargo add configulator-rs@=0.5.1 serde_yaml_ng clap
-cargo add --dev configulator-rs@=0.5.1 --features testing
+cargo add configulator-rs@=0.5.2 serde_yaml_ng clap
+cargo add --dev configulator-rs@=0.5.2 --features testing
 ```
 
 - `serde_yaml_ng` reads YAML config files. Any serde format works through [`serde_loader`](../reference/rust/builder.md), so use `toml` or `serde_json` for those formats.
@@ -93,14 +93,14 @@ The minimum supported Rust version is `1.85`.
 `configulator-cli` installs the `configulator` binary. It reads your source and does not build it. Install the same version as the library:
 
 ```text
-cargo install configulator-cli --locked --version =0.5.1
+cargo install configulator-cli --locked --version =0.5.2
 ```
 
-In your own project, use the version that `Cargo.lock` has for `configulator-rs`. The pre-commit hooks do this for you, as [Check docs in CI and pre-commit](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/guides/check-docs-in-ci.md) shows.
+In your own project, use the version that `Cargo.lock` has for `configulator-rs`. The pre-commit hooks do this for you, as [Check docs in CI and pre-commit](../guides/check-docs-in-ci.md) shows.
 
 ### Related pages
 
-- [Your first config](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/start/02-first-config.md)
-- [Generated docs](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/start/03-generated-docs.md)
+- [Your first config](02-first-config.md)
+- [Generated docs](03-generated-docs.md)
 - [The configulator command](../reference/rust/command-line.md)
 <!-- /docgen:include -->

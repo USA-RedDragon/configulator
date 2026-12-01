@@ -536,7 +536,7 @@ fn main() -> ExitCode {
 ```
 
   A build script runs with the package directory as its working directory, and it can make the same calls. Prefer an xtask, so that an ordinary build does not rewrite tracked files.
-- **pre-commit.** The repository ships hooks that install the matching version for you. See [Check docs in CI and pre-commit](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/guides/check-docs-in-ci.md).
+- **pre-commit.** The repository ships hooks that install the matching version for you. See [Check docs in CI and pre-commit](check-docs-in-ci.md).
 - **By hand,** after each change to the struct.
 
 ### Rust pitfalls
@@ -578,8 +578,8 @@ exit status 2
 
 ### Related pages
 
-- [Check docs in CI and pre-commit](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/guides/check-docs-in-ci.md)
-- [The generator](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/concepts/generator.md)
+- [Check docs in CI and pre-commit](check-docs-in-ci.md)
+- [The generator](../concepts/generator.md)
 - [The configulator command](../reference/rust/command-line.md)
 - [Derive attributes](../reference/rust/attributes.md)
 <!-- /docgen:include -->

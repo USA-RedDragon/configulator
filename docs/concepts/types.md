@@ -77,11 +77,11 @@ pub struct ServicePeer {
 
 ### Optional fields
 
-`retries` is `None` until a layer sets it, so the program can tell unset from zero. An `Option<Struct>` is `Some` when a layer sets one of its fields, and a required field inside it is checked only then. `Option<Option<T>>` and an `Option` of a collection are compile errors. See [Require a setting](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/guides/required-settings.md).
+`retries` is `None` until a layer sets it, so the program can tell unset from zero. An `Option<Struct>` is `Some` when a layer sets one of its fields, and a required field inside it is checked only then. `Option<Option<T>>` and an `Option` of a collection are compile errors. See [Require a setting](../guides/required-settings.md).
 
 ### Text types
 
-A leaf is any type with `FromStr`, so your own types and types from other crates work. The default of such a field is parsed at every load. See [Use your own types](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/guides/custom-types.md).
+A leaf is any type with `FromStr`, so your own types and types from other crates work. The default of such a field is parsed at every load. See [Use your own types](../guides/custom-types.md).
 
 The full list of types, with their file, env and flag forms, is in [Supported types](../reference/rust/types.md).
 <!-- /docgen:include -->

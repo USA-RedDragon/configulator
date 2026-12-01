@@ -424,7 +424,7 @@ The fourth line of the output above is this file, loaded with `FileOptions::new(
 
 ### Related
 
-- [Load a config file](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/guides/load-a-config-file.md) for search paths and `--config`.
+- [Load a config file](load-a-config-file.md) for search paths and `--config`.
 - [Builder methods](../reference/rust/builder.md) for `FileOptions`, `serde_loader` and `FileLoader`.
 - [Supported types](../reference/rust/types.md) for how each type is written in a file.
 - [Errors](../reference/rust/errors.md) for `DecodeError`.

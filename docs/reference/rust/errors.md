@@ -1,7 +1,7 @@
 <!-- docgen:include repo=rust file=docs/reference/errors.md level=1 -->
 # Errors
 
-Each variant of `ConfigulatorError`, what returns it, and its message. Every message on this page comes from a run of [`docs-examples/examples/errors.rs`](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs-examples/examples/errors.rs), with the case name as its argument.
+Each variant of `ConfigulatorError`, what returns it, and its message. Every message on this page comes from a run of [`docs-examples/examples/errors.rs`](https://github.com/USA-RedDragon/configulator-rs/blob/db0205450fad92f0acd956ae900616c34d1afa11/docs-examples/examples/errors.rs), with the case name as its argument.
 
 ````rust
 /// Errors that can occur during configuration loading.

@@ -445,13 +445,13 @@ error: http.listen-port: cannot parse "" from MYAPP_HTTP_LISTEN_PORT: cannot par
 error: debug: cannot parse "yes" from MYAPP_DEBUG: invalid boolean
 ```
 
-**A path for the config file.** There is no built-in variable for it. Read your own and pass it as `FileOptions::explicit`, as in [Load a config file](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/guides/load-a-config-file.md).
+**A path for the config file.** There is no built-in variable for it. Read your own and pass it as `FileOptions::explicit`, as in [Load a config file](load-a-config-file.md).
 
 ### Related
 
 - [Derive attributes](../reference/rust/attributes.md) for `env`.
 - [Errors](../reference/rust/errors.md) for `BadEnvOptions` and `ParseError`.
 - [Builder methods](../reference/rust/builder.md) for `EnvironmentVariableOptions`.
-- [Layers and precedence](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/concepts/layers.md) for what replaces what.
-- [Load a config file](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/guides/load-a-config-file.md) for the layer below this one.
+- [Layers and precedence](../concepts/layers.md) for what replaces what.
+- [Load a config file](load-a-config-file.md) for the layer below this one.
 <!-- /docgen:include -->

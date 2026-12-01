@@ -500,7 +500,7 @@ For more information, try '--help'.
 
 ### Related
 
-- [Handle load errors](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/guides/load-errors.md) lists the error variants.
+- [Handle load errors](load-errors.md) lists the error variants.
 - [Builder methods](../reference/rust/builder.md)
-- [Migrate from clap, figment or envy](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/guides/migrate.md)
+- [Migrate from clap, figment or envy](migrate.md)
 <!-- /docgen:include -->

@@ -123,12 +123,12 @@ Put a load of the defaults in a unit test, so that a bad default fails in CI and
 
 `configulator-cli` does not use the derive. It reads your `.rs` files with `syn`, finds the struct by name and rebuilds the same field list from the attributes. It reuses the library's renderers for the schema, the sample and the table, so the output matches `json_schema()`, `sample_config()` and the library's table.
 
-Two copies of the attribute rules would drift, so tests tie them together. The Go generator's output for the same config is the expected value: the library's `configulator/tests/generated.rs` compares against the files in `configulator/tests/golden/`, and the command's own tests compare its samples with the same Go output. The command also rejects the declarations that the derive rejects, with the derive's reasons, so it never documents a struct that does not compile. See [Generate docs and a sample config](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/guides/generate-docs.md).
+Two copies of the attribute rules would drift, so tests tie them together. The Go generator's output for the same config is the expected value: the library's `configulator/tests/generated.rs` compares against the files in `configulator/tests/golden/`, and the command's own tests compare its samples with the same Go output. The command also rejects the declarations that the derive rejects, with the derive's reasons, so it never documents a struct that does not compile. See [Generate docs and a sample config](../guides/generate-docs.md).
 
 ### Related pages
 
-- [Generate docs and a sample config](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/guides/generate-docs.md)
-- [Your first config](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/start/02-first-config.md)
+- [Generate docs and a sample config](../guides/generate-docs.md)
+- [Your first config](../start/02-first-config.md)
 - [Derive attributes](../reference/rust/attributes.md)
 - [Errors](../reference/rust/errors.md)
 <!-- /docgen:include -->

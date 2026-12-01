@@ -339,7 +339,7 @@ servers[1].addr: required but not set by any layer
 
 ### Rust pitfalls
 
-**An empty value counts as set.** `MYAPP_REGION=` in the environment sets `region` to the empty string, and the required check passes. Reject an empty string in [`Validate`](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/guides/validate.md) if that matters:
+**An empty value counts as set.** `MYAPP_REGION=` in the environment sets `region` to the empty string, and the required check passes. Reject an empty string in [`Validate`](validate.md) if that matters:
 
 ```text
 region = 
@@ -356,6 +356,6 @@ servers = []
 
 - [Attributes](../reference/rust/attributes.md) for `required`.
 - [Errors](../reference/rust/errors.md) for `Required` and the other variants.
-- [Validate the config](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/guides/validate.md) for checks that run after the required check.
+- [Validate the config](validate.md) for checks that run after the required check.
 - [Builder methods](../reference/rust/builder.md) for `load` and `load_without_validation`.
 <!-- /docgen:include -->

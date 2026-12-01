@@ -473,8 +473,8 @@ Rename the config flag with `flag = "name"`, or rename the subcommand arg.
 
 ### Related
 
-- [Use command-line flags](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/guides/command-line-flags.md) for a single command, completions and help.
+- [Use command-line flags](command-line-flags.md) for a single command, completions and help.
 - [Builder methods](../reference/rust/builder.md) for `load_with_matches` and `with_matches`.
 - [Errors](../reference/rust/errors.md) for `CLIError` and `FlagConflict`.
-- [Names of keys, variables and flags](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/concepts/naming.md) for flag names.
+- [Names of keys, variables and flags](../concepts/naming.md) for flag names.
 <!-- /docgen:include -->

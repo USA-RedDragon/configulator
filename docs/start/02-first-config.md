@@ -423,5 +423,5 @@ error: db.url: required but not set by any layer
 - [Builder methods](../reference/rust/builder.md)
 - [Errors](../reference/rust/errors.md)
 - [Derive attributes](../reference/rust/attributes.md)
-- [Generated docs](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/start/03-generated-docs.md)
+- [Generated docs](03-generated-docs.md)
 <!-- /docgen:include -->

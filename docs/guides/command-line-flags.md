@@ -566,7 +566,7 @@ Options:
 myapp 1.2.0
 ```
 
-`--config` and `-c` come from the file layer, and the help shows the first search path as its default. See [Load a config file](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/guides/load-a-config-file.md). A missing `-c` file is an error:
+`--config` and `-c` come from the file layer, and the help shows the first search path as its default. See [Load a config file](load-a-config-file.md). A missing `-c` file is an error:
 
 ```text
 error: config file nope.yaml: No such file or directory (os error 2)
@@ -614,7 +614,7 @@ token = (redacted)
 scratch-dir = /var/tmp/myapp
 ```
 
-Splitting at commas is for default values and environment variables. See [Read environment variables](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/guides/environment-variables.md).
+Splitting at commas is for default values and environment variables. See [Read environment variables](environment-variables.md).
 
 ### Completions
 
@@ -696,13 +696,13 @@ A custom arg that takes a field's shorthand gives the other form of the message:
 flag "verbose": shorthand "v" is already used by flag "version"
 ```
 
-**`-c`, `-h` and `-V`.** They are reserved. See [Names of keys, variables and flags](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/concepts/naming.md).
+**`-c`, `-h` and `-V`.** They are reserved. See [Names of keys, variables and flags](../concepts/naming.md).
 
 ### Related
 
-- [Use subcommands](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/guides/subcommands.md) for a command with several subcommands.
+- [Use subcommands](subcommands.md) for a command with several subcommands.
 - [Derive attributes](../reference/rust/attributes.md) for `short`, `flag` and `secret`.
 - [Builder methods](../reference/rust/builder.md) for `with_cli_flags`, `with_cli_command` and `command`.
 - [Errors](../reference/rust/errors.md) for `CLIError`, `ParseError` and `FlagConflict`.
-- [Layers and precedence](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/concepts/layers.md) for the order of the layers.
+- [Layers and precedence](../concepts/layers.md) for the order of the layers.
 <!-- /docgen:include -->

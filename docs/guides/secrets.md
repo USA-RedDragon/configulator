@@ -394,5 +394,5 @@ In Rust the parser's own reason is also hidden. A secret always reports `invalid
 - [Attributes](../reference/rust/attributes.md) for `secret`, `default` and `description`.
 - [Errors](../reference/rust/errors.md) for `ParseError` and its `value` field.
 - [Command line](../reference/rust/command-line.md) for the `configulator` command.
-- [Require a setting](https://github.com/USA-RedDragon/configulator-rs/blob/16bfa9d0a2185e20563a9b0562b45a9500d67bb4/docs/guides/required-settings.md) for a secret that must be present.
+- [Require a setting](required-settings.md) for a secret that must be present.
 <!-- /docgen:include -->

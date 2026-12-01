@@ -4,7 +4,7 @@ What a release changes, what stays stable, and how the Go module and the spec ar
 
 ## Modules
 
-- `github.com/USA-RedDragon/configulator/v2` is the current module, in the `v2` directory. Its releases are tags of the form `v2.MINOR.PATCH`, and the latest release is <!-- docgen:var name=configulator code=false -->v2.6.2<!-- /docgen:var -->.
+- `github.com/USA-RedDragon/configulator/v2` is the current module, in the `v2` directory. Its releases are tags of the form `v2.MINOR.PATCH`, and the latest release is <!-- docgen:var name=configulator code=false -->v2.6.4<!-- /docgen:var -->.
 - `github.com/USA-RedDragon/configulator`, at the root, is v1. It uses reflection and gets bug fixes only.
 
 ## The public surface

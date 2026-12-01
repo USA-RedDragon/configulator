@@ -29,6 +29,11 @@ jobs:
         with:
           go-version-file: v2/go.mod
 
+      # Markers with exit= show stderr, where go prints "go: downloading"
+      # on a cold module cache.
+      - name: Download Go modules
+        run: go mod download
+
       - name: Check the generated parts of the docs
         run: go run github.com/USA-RedDragon/docgen@v0.2.0 check -diff
 

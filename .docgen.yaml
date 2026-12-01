@@ -2,11 +2,12 @@ docs: docs
 module: v2
 jobs: 1
 vars:
-  docgen: v0.2.0
-  configulator: v2.6.2
+  docgen: v0.2.1
+  configulator: v2.6.4
 repos:
   rust:
     url: https://github.com/USA-RedDragon/configulator-rs
-    ref: v0.5.1
+    ref: v0.5.2
     mount:
       docs/reference/: docs/reference/rust/
+      docs/: docs/

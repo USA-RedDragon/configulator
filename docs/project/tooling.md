@@ -37,16 +37,16 @@ go test ./...
 
 ## Docs
 
-Facts on these pages come from the code through [docgen](https://github.com/USA-RedDragon/docgen), version <!-- docgen:var name=docgen code=false -->v0.2.0<!-- /docgen:var -->. A marker is a pair of comments, and docgen writes the text between them. Never edit that text by hand. Change the code or the marker, then run:
+Facts on these pages come from the code through [docgen](https://github.com/USA-RedDragon/docgen), version <!-- docgen:var name=docgen code=false -->v0.2.1<!-- /docgen:var -->. A marker is a pair of comments, and docgen writes the text between them. Never edit that text by hand. Change the code or the marker, then run:
 
 ```text
-go run github.com/USA-RedDragon/docgen@v0.2.0 update
+go run github.com/USA-RedDragon/docgen@v0.2.1 update
 ```
 
 To see what is stale without writing:
 
 ```text
-go run github.com/USA-RedDragon/docgen@v0.2.0 check -diff
+go run github.com/USA-RedDragon/docgen@v0.2.1 check -diff
 ```
 
 `check` exits 1 when a page is stale, a region is unused or a link is broken. The docs workflow runs it on every pull request and on every push to the main branch.

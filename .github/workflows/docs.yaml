@@ -53,7 +53,7 @@ jobs:
         run: go mod download
 
       - name: Check the generated parts of the docs
-        run: go run github.com/USA-RedDragon/docgen@v0.2.0 check -diff
+        run: go run github.com/USA-RedDragon/docgen@v0.2.1 check -diff
 
       - name: Install pandoc
         run: docs/site/install-pandoc.sh "$RUNNER_TEMP/pandoc" >>"$GITHUB_PATH"

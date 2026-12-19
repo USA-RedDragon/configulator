@@ -35,7 +35,7 @@ jobs:
           cd v2
           go test -race -count=1 -covermode atomic -coverpkg=./... -coverprofile coverage.raw ./...
           grep -v -e '_configulator\.go:' -e '/internal/conformance/' -e '/internal/example' coverage.raw > coverage.out
-      - uses: USA-RedDragon/reusable-actions/coverage@ff5d8c9d1d9fda2d1ca4cb4325987a429db9a85a # v2.0.39
+      - uses: USA-RedDragon/reusable-actions/coverage@7dfcd4d03a232b80c4a72939807acee25e331ac9 # v2.0.41
         with:
           file: v2/coverage.out
           badge: .github/badges/coverage-v2.svg
